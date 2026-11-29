@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Transaction {
+  id Int @id @default(autoincrement())
+  subject String
+  amount Int
+  category String
+  subcategory String
+  date DateTime
+  share Boolean
+  sharePercent Int
+  debt Boolean
+  save Boolean
+}
