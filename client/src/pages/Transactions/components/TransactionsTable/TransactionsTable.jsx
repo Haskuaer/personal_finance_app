@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useFetch } from '@hooks/useFetch.js'
 import { getTransactions } from '@api/transactions.api.js'
 
 import styles from './TransactionsTable.module.css'
@@ -8,25 +8,24 @@ import TransactionsRow from './TransactionsRow.jsx'
 
 export default function TransactionsTable() {
 
-    const [transactions, setTransactions] = useState([])
+    const { data, loading, error } = useFetch(getTransactions)
 
-    useEffect(() => {
-        async function loadTransactions() {
-            try {
-                const data = await getTransactions()
-                setTransactions(data)
-            } catch (error) {
-                console.error(error)
-            }
-        }
+    console.log('Data: ', data)
+    console.log('Loading', loading)
+    console.log('Error', error)
 
-        loadTransactions()
-    }, [])
+    if (loading) return <p>Loading transactions...</p>
+
+    if (error) return <p>{error.message}</p>
+
+    if (!data || data.length === 0) {
+        return <p>No transactions found</p>
+    }
 
     return(
         <table className={styles.transactionsTable}>
             <TransactionsHeader />
-            {transactions.map(transaction => (
+            {data.map(transaction => (
                 <TransactionsRow 
                     key={transaction.id} 
                     date={transaction.date}
