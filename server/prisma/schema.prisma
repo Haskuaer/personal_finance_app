@@ -18,8 +18,11 @@ model Transaction {
   category String
   subcategory String
   date DateTime
+  description String?
   share Boolean
-  sharePercent Int
+  paidBy String?
+  paidFor String?
+  sharePercent Int?
   debt Boolean
   save Boolean
 }

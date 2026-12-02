@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { createTransaction } from '@api/transactions.api.js'
 import styles from './TransactionForm.module.css'
 
 export default function TransactionForm() {
@@ -8,64 +9,139 @@ export default function TransactionForm() {
     const [isDebt, setIsDebt] = useState(false)
     const [save, setSave] = useState(false)
 
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+
+        const formData = new FormData(e.currentTarget)
+        const values = Object.fromEntries(formData)
+
+        const data = {
+            ...values,
+
+            amount: Number(values.amount),
+
+            isShared,
+            isDebt,
+            save,
+
+            paidBy: values.paidBy ?? null,
+            paidFor: values.paidFor ?? null,
+
+            sharePercent: isShared && values.sharePercent
+                ? Number(values.sharePercent)
+                : null
+        }
+
+        try {
+            const result = await createTransaction(data)
+            console.log(result)
+        } catch (error) {
+            console.error(error.message)
+        }
+    }
+
     return (
-        <form>
+        <form onSubmit={handleSubmit}>
             <section className={styles.addTransaction}>
 
-                <fieldset id="date" className={styles.item}>
+                <fieldset className={styles.item}>
                     <label>Date</label>
-                    <input type="date" defaultValue={new Date().toLocaleDateString('sv-SE')} />
+                    <input 
+                        id="date"
+                        name="date"
+                        type="date"
+                        defaultValue={new Date().toLocaleDateString('sv-SE')} 
+                    />
                 </fieldset>
                 
-                <fieldset id="subject" className={styles.item}>
+                <fieldset className={styles.item}>
                     <label>Subject</label>
-                    <input type="text" />
+                    <input
+                        id="subject" 
+                        name="subject"
+                        type="text" 
+                    />
                 </fieldset>
 
-                <fieldset id="amount" className={styles.item}>
+                <fieldset className={styles.item}>
                     <label>Amount</label>
-                    <input type="number" />
+                    <input
+                        id="amount" 
+                        name="amount"
+                        type="number"
+                    />
                 </fieldset>
 
                 <fieldset  className={styles.item}>
                     <label>Category</label>
-                    <select id="category" name="category">
+                    <select 
+                        id="category" 
+                        name="category"
+                    >
+
                         <option value="shopping">Shopping</option>
                         <option value="service">Service</option>
                     </select>
                 </fieldset>
 
-                <fieldset id="subcategory" className={styles.item}>
+                <fieldset className={styles.item}>
                     <label>Subcategory</label>
-                    <input type="text" />
+                    <input
+                        id="subcategory" 
+                        name="subcategory"
+                        type="text" 
+                    />
                 </fieldset>
 
                 <fieldset className={styles.item}>
                     {/* EMPTY */}
                 </fieldset>
 
-                <fieldset id="paidBy" className={styles.item} disabled={!isShared && !isDebt}>
+                <fieldset className={styles.item} disabled={!isShared && !isDebt}>
                     <label>Paid By</label>
-                    <input type="text" />
+                    <input
+                        id="paidBy"
+                        name="paidBy"
+                        type="text" 
+                    />
                 </fieldset>
 
-                <fieldset id="paidFor" className={styles.item} disabled={!isShared && !isDebt}>
+                <fieldset 
+                    className={styles.item} 
+                    disabled={!isShared && !isDebt}
+                >
+
                     <label>Paid For</label>
-                    <input type="text" />
+                    <input
+                        id="paidFor"
+                        name="paidFor"
+                        type="text" 
+                    />
                 </fieldset>
 
-                <fieldset className={styles.item} disabled={!isShared}>
+                <fieldset 
+                    className={styles.item} 
+                    disabled={!isShared}
+                >
+
                     <label>Share %</label>
-                    <input type="number" />
+                    <input
+                        id="sharePercent"
+                        name="sharePercent"
+                        type="number" 
+                    />
                 </fieldset>
 
                 <fieldset className={styles.item}>
                     {/* EMPTY */}
                 </fieldset>
 
-                <fieldset id="description" className={`${styles.item} ${styles.description}`}>
+                <fieldset className={`${styles.item} ${styles.description}`}>
                     <label>Description</label>
-                    <textarea></textarea>
+                    <textarea
+                        id="description"
+                        name="description"
+                    />
                 </fieldset>
 
                 <fieldset className={styles.checkbox}>
@@ -98,6 +174,10 @@ export default function TransactionForm() {
                 </fieldset>
 
             </section>
+
+            <button type="submit">
+                Add Transaction
+            </button>
         </form>
     )
 }
