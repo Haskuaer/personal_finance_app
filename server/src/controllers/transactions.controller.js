@@ -1,39 +1,45 @@
 import prisma from '../config/prisma.js'
+import HttpStatus from '../utils/HttpStatus.js'
+import HttpError from '../utils/HttpError.js'
+import ErrorCode from '../utils/ErrorCode.js'
 
-export const getTransactions = async (req, res, next) => {
-    try {
-        const transactions = await prisma.transaction.findMany()
+const getTransactions = async (req, res, next) => {
 
-        return res.status(200).json(transactions)
-    } catch (error) {
-        next(error)
+    const transactions = await prisma.transaction.findMany()
+
+    if (!transactions) {
+        throw new HttpError(
+            HttpStatus.NOT_FOUND,
+            ErrorCode.TRANSACTION_NOT_FOUND,
+            'Transaction not found'
+        )
     }
+
+    return res.status(HttpStatus.OK).json(transactions)
 }
 
-export const getTransaction = async (req, res, next) => {
+const getTransaction = async (req, res, next) => {
     
     const { id } = req.params
 
-    try {
-        const transaction = await prisma.transaction.findUnique({
-            where: {
-                id: Number(id)
-            }
-        })
-
-        if (!transaction) {
-            return res.status(404).json({
-                message: 'Transaction not found'
-            })
+    const transaction = await prisma.transaction.findUnique({
+        where: {
+            id: Number(id)
         }
+    })
 
-        return res.status(200).json(transaction)
-    } catch (error) {
-        next(error)
+    if (!transaction) {
+        throw new HttpError(
+            HttpStatus.NOT_FOUND,
+            ErrorCode.TRANSACTION_NOT_FOUND,
+            'Transaction not found'
+        )
     }
+
+    return res.status(HttpStatus.OK).json(transaction)
 }
 
-export const createTransaction = async (req, res, next) => {
+const createTransaction = async (req, res, next) => {
 
     const { 
         date,
@@ -50,28 +56,24 @@ export const createTransaction = async (req, res, next) => {
         save 
     } = req.body
 
-    try {
-        const transaction = await prisma.transaction.create({
-            data: {
-                date: new Date(date),
-                subject,
-                amount,
-                category,
-                subcategory,
-                description,
-                share: isShared,
-                sharePercent,
-                paidBy,
-                paidFor,
-                debt: isDebt,
-                save
-            }
-        })
+    const transaction = await prisma.transaction.create({
+        data: {
+            date: new Date(date),
+            subject,
+            amount,
+            category,
+            subcategory,
+            description,
+            share: isShared,
+            sharePercent,
+            paidBy,
+            paidFor,
+            debt: isDebt,
+            save
+        }
+    })
 
-        return res.status(201).json(transaction)
-    } catch (error) {
-        next(error)
-    }
+    return res.status(HttpStatus.CREATED).json(transaction)
 }
 
 export const updateTransaction = async (req, res, next) => {
@@ -92,50 +94,40 @@ export const updateTransaction = async (req, res, next) => {
         save
     } = req.body
 
-    try {
-        const transaction = await prisma.transaction.update({
-            where: {
-                id: Number(id)
-            },
-            data: {
-                date: date !== undefined ? new Date(date) : undefined,
-                subject,
-                amount,
-                category,
-                subcategory,
-                description,
-                share: isShared,
-                sharePercent,
-                paidBy,
-                paidFor,
-                debt: isDebt,
-                save
-            }
-        })
-
-        return res.status(200).json(transaction)
-
-    } catch (error) {
-        next(error)
-    }
+    const transaction = await prisma.transaction.update({
+        where: {
+            id: Number(id)
+        },
+        data: {
+            date: date !== undefined ? new Date(date) : undefined,
+            subject,
+            amount,
+            category,
+            subcategory,
+            description,
+            share: isShared,
+            sharePercent,
+            paidBy,
+            paidFor,
+            debt: isDebt,
+            save
+        }
+    })
+        
+    return res.status(HttpStatus.OK).json(transaction)
 }
 
 export const deleteTransaction = async (req, res, next) => {
 
     const { id } = req.params
 
-    try {
-        await prisma.transaction.delete({
-            where: {
-                id: Number(id)
-            }
-        })
+    await prisma.transaction.delete({
+        where: {
+            id: Number(id)
+        }
+    })
 
-        return res.status(204).send()
-
-    } catch (error) {
-        next(error)
-    }
+    return res.status(204).send()
 }
 
 export default {
