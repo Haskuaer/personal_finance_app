@@ -1,0 +1,64 @@
+.addTransaction {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--md) var(--xl);
+}
+
+.addTransaction fieldset {
+    border: none;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--xs);
+}
+
+.item input,
+.item select {
+    padding: var(--sm);
+    background-color: var(--color-accent-dark);
+    border-radius: var(--xs);
+    opacity: 0.85;
+}
+
+.item:disabled {
+    opacity: 0.3;
+}
+
+.description {
+    grid-column: span 3;
+}
+
+.description textarea {
+    min-height: 100px;
+    resize: vertical;
+    background-color: var(--color-accent-dark);
+    padding: var(--sm);
+}
+
+.checkbox {
+    display: flex;
+    gap: var(--lg);
+}
+
+.checkbox label {
+    display: flex;
+    align-items: center;
+    gap: var(--xs);
+}
+
+.checkbox input {
+    appearance: none;
+    width: var(--md);
+    height: var(--md);
+    background-color: var(--color-accent-dark);
+    border: 1px solid var(--color-text);
+    border-radius: var(--xs);
+    cursor: pointer;
+}
+
+.checkbox input:checked {
+    background-color: var(--color-text);
+}

@@ -2,9 +2,12 @@ import styles from './ActionButton.module.css'
 import images from '@assets/icons/index.js'
 
 export default function ActionButton(props) {
+
+    const { href, image, alt, onClick } = props;
+
     return (
-        <a className={styles.actionButton} href={props.href}>
-            <img src={props.image} alt={props.alt}></img>
+        <a className={styles.actionButton} href={href} onClick={onClick}>
+            <img src={image} alt={alt}></img>
         </a>
     )
 }
