@@ -1,20 +1,51 @@
-/* PRIMARY */
+/* Base */
 
 .button {
-    width: 100%;
-    display: flex;
+    min-height: var(--button-size, 40px);
+    padding: var(--xs) var(--button-padding, var(--md));
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--sm);
-    padding: var(--xs) var(--md);
     border-radius: var(--xs);
     cursor: pointer;
-    transition: 0.5s ease;
+    transition: background-color 0.2s ease;
 }
 
 .button img {
-    width: var(--md);
-    height: var(--md);
+    width: var(--icon-size, var(--md));
+    height: var(--icon-size, var(--md));
+    flex-shrink: 0;
 }
+
+/* Sizes */
+
+.small {
+    --button-size: var(--lg);
+    --button-padding: var(--sm);
+    --icon-size: 14px;
+    font-size: 0.875rem;
+}
+
+.medium {
+    --button-size: 40px;
+    --button-padding: var(--md);
+    --icon-size: var(--md);
+    font-size: var(--md);
+}
+
+.large {
+    --button-size: var(--xxl);
+    --button-padding: var(--lg);
+    --icon-size: var(--lg);
+    font-size: 1.125rem;
+}
+
+.full {
+    width: 100%;
+}
+
+/* Variant */
 
 .primary {
     background-color: var(--color-primary);
@@ -24,22 +55,52 @@
     background-color: var(--color-primary-hover);
 }
 
-.secondary {
-    background-color: inherit;
+/* .secondary {
+
 }
 
 .secondary:hover {
     background-color: var(--color-primary);
+} */
+
+.danger {
+    background-color: var(--color-danger);
+}
+
+.danger:hover {
+    background-color: var(--color-danger-hover);
+}
+
+.outline {
+    background-color: transparent;
+    border: 1px solid var(--color-primary);
+}
+
+.outline {
+    background-color: var(--color-primary)
+}
+
+.ghost {
+    background-color: transparent;
 }
 
 
-/* SQUARE */
+/* Shapes */
 
 .square {
-    padding: var(--xs);
+    width: var(--button-size, 40px);
+    height: var(--button-size, 40px);
+    padding: 0;
+    border-radius: var(--xs);
 }
 
 .circle {
-    padding: var(--xs);
-    border-radius: 50%;    
+    width: var(--button-size, 40px);
+    height: var(--button-size, 40px);
+    padding: 0;
+    border-radius: 50%;  
+}
+
+.pill {
+    border-radius: 999px;
 }

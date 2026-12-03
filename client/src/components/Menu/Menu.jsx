@@ -6,13 +6,12 @@ import { MenuContext } from '@contexts/MenuContext.js'
 import Expanded from './Expanded.jsx'
 import Collapsed from './Collapsed.jsx'
 import Button from '@components/Buttons/Button.jsx'
-import SidebarButton from '@components/Buttons/SidebarButton/SidebarButton.jsx'
 
 const cx = classNames.bind(styles);
 
 export default function MenuOpen() {
 
-    const { isMenuOpen } = useContext(MenuContext);
+    const { isMenuOpen, setIsMenuOpen } = useContext(MenuContext);
 
     return(
         <nav className={cx('menu', {
@@ -20,7 +19,14 @@ export default function MenuOpen() {
             collapsed: !isMenuOpen
         })}>
             <section className={styles.sidebarSection}>
-                <SidebarButton />
+                <Button 
+                    icon={images.sidebar}
+                    alt="sidebar icon"
+                    variant="ghost"
+                    size="medium"
+                    shape="square"
+                    onClick={() => setIsMenuOpen(prev => !prev)}
+                />
             </section>
             
             {isMenuOpen ? <Expanded /> : <Collapsed />}

@@ -9,9 +9,27 @@ export default function Expanded() {
                 <img src={images.search} alt="search icon"></img>
             </section>
             <ul>
-                <li><Button path="/" text="Home" icon={images.home} alt="home icon" /></li>
-                <li><Button path="/transactions" text="Transactions" icon={images.transaction} alt="transactions icon" /></li>
-                <li><Button path="/settlements" text="Settlements" icon={images.settlements} alt="settlements icon" /></li>
+                <li><Button 
+                        path="/" 
+                        text="Home" 
+                        icon={images.home} 
+                        alt="home icon"
+                        size="full"
+                    /></li>
+                <li><Button 
+                        path="/transactions" 
+                        text="Transactions" 
+                        icon={images.transaction} 
+                        alt="transactions icon" 
+                        size="full"
+                    /></li>
+                <li><Button 
+                        path="/settlements" 
+                        text="Settlements" 
+                        icon={images.settlements} 
+                        alt="settlements icon" 
+                        size="full"
+                    /></li>
             </ul>
         </>
     )
