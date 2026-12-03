@@ -1,16 +1,15 @@
 {
     "compilerOptions": {
-        "baseUrl": ".",
         "paths": {
-            "@/*": ["src/*"],
-            "@api/*": ["scr/api/*"],
-            "@assets/*": ["src/assets/*"],
-            "@components/*": ["src/components/*"],
-            "@contexts/*": ["src/contexts/*"],
-            "@hooks/*": ["src/hooks/*"],
-            "@layouts/*": ["src/layouts/*"],
-            "@pages/*": ["src/pages/*"],
-            "@pages": ["src/pages/index.js"]
+            "@/*": ["./src/*"],
+            "@api/*": ["./src/api/*"],
+            "@assets/*": ["./src/assets/*"],
+            "@components/*": ["./src/components/*"],
+            "@contexts/*": ["./src/contexts/*"],
+            "@hooks/*": ["./src/hooks/*"],
+            "@layouts/*": ["./src/layouts/*"],
+            "@pages/*": ["./src/pages/*"],
+            "@pages": ["./src/pages/index.js"]
         }
     },
     "include": ["src"]
