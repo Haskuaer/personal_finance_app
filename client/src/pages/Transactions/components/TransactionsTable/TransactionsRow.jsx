@@ -1,3 +1,4 @@
+import { formatDate } from '@utils/formatDate.js'
 import styles from './TransactionsTable.module.css'
 
 export default function TransactionsRow(props) {
@@ -6,7 +7,7 @@ export default function TransactionsRow(props) {
 
     return(
         <tr>
-            <td id="date">{date}</td>
+            <td id="date" className={styles.date}>{formatDate(date, 'medium')}</td>
             <td id="subject">{subject}</td>
             <td id="amount">{amount}</td>
             <td id="category">{category}</td>
