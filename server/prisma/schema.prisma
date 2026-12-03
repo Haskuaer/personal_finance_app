@@ -11,6 +11,8 @@ datasource db {
   provider = "sqlite"
 }
 
+// Transactions
+
 model Transaction {
   id Int @id @default(autoincrement())
   subject String
@@ -25,4 +27,34 @@ model Transaction {
   sharePercent Int?
   debt Boolean
   save Boolean
+}
+
+// Subject
+
+model Subject {
+  id Int @id @default(autoincrement())
+  name String
+  type SubjectType @default(Person)
+}
+
+enum SubjectType {
+  Person
+  Brand
+}
+
+// Categories
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String
+  subcategories Subcategory[]
+}
+
+model Subcategory {
+  id Int @id @default(autoincrement())
+  name String
+  categoryId Int
+  category Category @relation(fields: [categoryId], references: [id])
+
+  @@unique([name, categoryId])
 }
