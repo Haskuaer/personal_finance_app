@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "module": "NodeNext",
+        "moduleResolution": "NodeNext",
+        "paths": {
+            "#config/*": ["./src/config/*"],
+            "#controllers/*": ["./src/controllers/*"],
+            "#middleware/*": ["./src/middleware/*"],
+            "#routes/*": ["./src/routes/*"],
+            "#services/*": ["./src/services/*"],
+            "#utils/*": ["./src/utils/*"],
+            "#constants/*": ["./src/constants/*"],
+            "#validators/*": ["./src/validators/*"]
+        }
+    },
+    "include": ["src"]
+}

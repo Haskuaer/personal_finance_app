@@ -2,8 +2,8 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 
-import errorHandler from './middleware/errorHandler.js'
-import transactionRoutes from './routes/transactions.routes.js'
+import errorHandler from '#middleware/errorHandler.js'
+import transactionRoutes from '#routes/transactions.routes.js'
 
 dotenv.config();
 

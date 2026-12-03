@@ -1,4 +1,4 @@
-import HttpError from '../utils/HttpError.js'
+import HttpError from '#utils/HttpError.js'
 
 const errorHandler = (error, req, res, next) => {
 

@@ -1,7 +1,7 @@
-import prisma from '../config/prisma.js'
-import HttpStatus from '../utils/HttpStatus.js'
-import HttpError from '../utils/HttpError.js'
-import ErrorCode from '../utils/ErrorCode.js'
+import prisma from '#config/prisma.js'
+import HttpStatus from '#utils/HttpStatus.js'
+import HttpError from '#utils/HttpError.js'
+import ErrorCode from '#utils/ErrorCode.js'
 
 const getTransactions = async (req, res, next) => {
 
