@@ -25,20 +25,22 @@ export default function TransactionsTable() {
     return(
         <table className={styles.transactionsTable}>
             <TransactionsHeader />
-            {data.map(transaction => (
-                <TransactionsRow 
-                    key={transaction.id} 
-                    date={transaction.date}
-                    subject={transaction.subject}
-                    amount={transaction.amount}
-                    category={transaction.category}
-                    subcategory={transaction.subcategory}
-                    share={transaction.share}
-                    sharePercent={transaction.sharePercent}
-                    debt={transaction.debt}
-                    save={transaction.save}
-                />
-            ))}
+            <tbody>
+                {data.map(transaction => (
+                    <TransactionsRow 
+                        key={transaction.id} 
+                        date={transaction.date}
+                        subject={transaction.subject}
+                        amount={transaction.amount}
+                        category={transaction.category}
+                        subcategory={transaction.subcategory}
+                        share={transaction.share}
+                        sharePercent={transaction.sharePercent}
+                        debt={transaction.debt}
+                        save={transaction.save}
+                    />
+                ))}
+            </tbody>
         </table>
     )
 }
