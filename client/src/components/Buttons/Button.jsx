@@ -12,7 +12,7 @@ export default function Button(props) {
     return (
         <NavLink 
             to={path}
-            className={({ isActive }) => cx('primary', type, {
+            className={({ isActive }) => cx('button', 'primary', type, {
                 active: isActive
             })}
         >
