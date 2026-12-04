@@ -31,3 +31,7 @@ export function deleteTransaction(id) {
 export function getCategories() {
     return apiClient('/categories')
 }
+
+export function getSubjects() {
+    return apiClient('/subjects')
+}

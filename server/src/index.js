@@ -5,6 +5,7 @@ import cors from 'cors';
 import errorHandler from '#middleware/errorHandler.js'
 import transactionRoutes from '#routes/transactions.routes.js'
 import categoriesRoutes from '#routes/categories.routes.js'
+import subjectsRoutes from '#routes/subjects.routes.js'
 
 dotenv.config();
 
@@ -23,6 +24,7 @@ app.get('/', (req, res) => {
 // Routes
 app.use('/api/transactions', transactionRoutes)
 app.use('/api/categories', categoriesRoutes)
+app.use('/api/subjects', subjectsRoutes)
 
 // Error handling
 app.use(errorHandler)

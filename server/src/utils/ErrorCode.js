@@ -19,6 +19,9 @@ const ErrorCode = Object.freeze({
     // Categories errors
     CATEGORIES_NOT_FOUND: 'CATEGORIES_NOT_FOUND',
 
+    // SUbjects errors
+    SUBJECTS_NOT_FOUND: 'SUBJECTS_NOT_FOUND',
+
     // Authentication errors
     UNAUTHORIZED: 'UNAUTHORIZED',
     FORBIDDEN: 'FORBIDDEN'

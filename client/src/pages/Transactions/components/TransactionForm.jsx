@@ -5,6 +5,7 @@ import { useFetch } from '@hooks/useFetch'
 import Button from '@components/Buttons/Button'
 import styles from './TransactionForm.module.css'
 import { getCategories } from '@api/transactions.api'
+import { getSubjects } from '@api/transactions.api'
 
 export default function TransactionForm() {
 
@@ -12,8 +13,10 @@ export default function TransactionForm() {
     const [isDebt, setIsDebt] = useState(false)
     const [save, setSave] = useState(false)
     const [categoryId, setCategoryId] = useState(null)
+    const [subjectId, setSubjectId] = useState(null)
 
-    const {data: categories, loading, error} = useFetch(getCategories)
+    const {data: categories, categoriesLoading, categoriesError} = useFetch(getCategories)
+    const {data: subjects, subjectsLoading, subjectsError} = useFetch(getSubjects)
 
     const defaultCategory = categories?.find(
         category => category.name === 'Groceries'
@@ -29,12 +32,24 @@ export default function TransactionForm() {
 
     console.log(subcategories)
 
-    if (loading) return <p>Loading categories</p>
+    const defaultSubject = subjects?.find(
+        subject => subject.name === 'Anna'
+    ) ?? subjects?.[0]
 
-    if (error) return <p>{error.message}</p>
+    const activeSubjectId = subjectId ?? defaultSubject?.id ?? ''
+
+    if (categoriesLoading || subjectsLoading) return <p>Loading</p>
+
+    if (categoriesError) return <p>{categoriesError.message}</p>
+
+    if (subjectsError) return <p>{subjectsError.message}</p>
 
     if (!categories || categories.length === 0) {
         return <p>No categories found</p>
+    }
+
+    if (!subjects || subjects.length === 0) {
+        return <p>No subjects found</p>
     }
 
     const handleSubmit = async (e) => {
@@ -89,11 +104,24 @@ export default function TransactionForm() {
                 
                 <fieldset className={styles.item}>
                     <label>Subject</label>
-                    <input
-                        id="subject" 
+                    <select
+                        id="subject"
                         name="subject"
-                        type="text" 
-                    />
+                        value={activeSubjectId}
+                        onChange={e => setSubjectId(e.target.value)}
+                        required
+                    >
+
+                        {subjects.map(subject => (
+                            <option
+                                key={subject.id}
+                                value={subject.id}
+                            >
+
+                                {subject.name}
+                            </option>
+                        ))}
+                    </select>
                 </fieldset>
 
                 <fieldset className={styles.item}>
