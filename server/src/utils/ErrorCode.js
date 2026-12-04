@@ -16,6 +16,9 @@ const ErrorCode = Object.freeze({
     TRANSACTION_NOT_FOUND: 'TRANSACTION_NOT_FOUND',
     INVALID_TRANSACTION: 'INVALID_TRANSACTION',
 
+    // Categories errors
+    CATEGORIES_NOT_FOUND: 'CATEGORIES_NOT_FOUND',
+
     // Authentication errors
     UNAUTHORIZED: 'UNAUTHORIZED',
     FORBIDDEN: 'FORBIDDEN'

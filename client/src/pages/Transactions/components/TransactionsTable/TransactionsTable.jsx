@@ -10,10 +10,6 @@ export default function TransactionsTable() {
 
     const { data, loading, error } = useFetch(getTransactions)
 
-    console.log('Data: ', data)
-    console.log('Loading', loading)
-    console.log('Error', error)
-
     if (loading) return <p>Loading transactions...</p>
 
     if (error) return <p>{error.message}</p>

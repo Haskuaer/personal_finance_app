@@ -1,14 +1,41 @@
 import { useState } from 'react'
 
 import { createTransaction } from '@api/transactions.api.js'
+import { useFetch } from '@hooks/useFetch'
 import Button from '@components/Buttons/Button'
 import styles from './TransactionForm.module.css'
+import { getCategories } from '@api/transactions.api'
 
 export default function TransactionForm() {
 
     const [isShared, setIsShared] = useState(false)
     const [isDebt, setIsDebt] = useState(false)
     const [save, setSave] = useState(false)
+    const [categoryId, setCategoryId] = useState(null)
+
+    const {data: categories, loading, error} = useFetch(getCategories)
+
+    const defaultCategory = categories?.find(
+        category => category.name === 'Groceries'
+    ) ?? categories?.[0]
+
+    const activeCategoryId = categoryId ?? defaultCategory?.id ?? ''
+
+    const selectedCategory = categories?.find(
+        category => category.id === Number(activeCategoryId)
+    )
+
+    const subcategories = selectedCategory?.subcategories ?? []
+
+    console.log(subcategories)
+
+    if (loading) return <p>Loading categories</p>
+
+    if (error) return <p>{error.message}</p>
+
+    if (!categories || categories.length === 0) {
+        return <p>No categories found</p>
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -20,6 +47,11 @@ export default function TransactionForm() {
             ...values,
 
             amount: Number(values.amount),
+
+            category: Number(values.category),
+            subcategory: values.subcategory
+                ? Number(values.subcategory)
+                : null,
 
             isShared,
             isDebt,
@@ -78,20 +110,42 @@ export default function TransactionForm() {
                     <select 
                         id="category" 
                         name="category"
+                        value={activeCategoryId}
+                        onChange={e => setCategoryId(e.target.value)}
+                        required 
                     >
 
-                        <option value="shopping">Shopping</option>
-                        <option value="service">Service</option>
+                        {categories.map(category => (
+                            <option
+                                key={category.id}
+                                value={category.id}
+                            >
+
+                                {category.name}
+                            </option>
+                        ))}
                     </select>
                 </fieldset>
 
                 <fieldset className={styles.item}>
                     <label>Subcategory</label>
-                    <input
-                        id="subcategory" 
+                    <select
+                        key={activeCategoryId}
+                        id="subcategory"
                         name="subcategory"
-                        type="text" 
-                    />
+                        defaultValue={subcategories[0]?.id ?? ''}
+                        disabled={!activeCategoryId || subcategories.length === 0}
+                    >
+                        {subcategories.map(subcategory => (
+                            <option
+                                key={subcategory.id}
+                                value={subcategory.id}
+                            >
+
+                                {subcategory.name}
+                            </option>
+                        ))}
+                    </select>
                 </fieldset>
 
                 <fieldset className={styles.item}>

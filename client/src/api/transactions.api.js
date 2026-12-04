@@ -27,3 +27,7 @@ export function deleteTransaction(id) {
         method: 'DELETE'
     })
 }
+
+export function getCategories() {
+    return apiClient('/categories')
+}
