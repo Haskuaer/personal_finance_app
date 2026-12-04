@@ -17,8 +17,8 @@
 
 #Server
 
-- try catch handler
-- error handler
+~~- try catch handler~~
+~~- error handler~~
 - pagination
 - validation
 - barrel export

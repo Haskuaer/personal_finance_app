@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { createTransaction } from '@api/transactions.api.js'
+import Button from '@components/Buttons/Button'
 import styles from './TransactionForm.module.css'
 
 export default function TransactionForm() {
@@ -149,7 +150,10 @@ export default function TransactionForm() {
                         <input 
                             type="checkbox"
                             checked={isShared}
-                            onChange={e => setIsShared(e.target.checked)}
+                            onChange={e => {
+                                setIsShared(e.target.checked)
+                                setIsDebt(e.target.checked)
+                            }}
                         />
                         Shared
                     </label>
@@ -175,9 +179,14 @@ export default function TransactionForm() {
 
             </section>
 
-            <button type="submit">
-                Add Transaction
-            </button>
+            <section className={styles.buttonSection}>                
+                <Button 
+                    text="Add"
+                    variant="primary"
+                    size="medium"
+                    type="submit"
+                />
+            </section>
         </form>
     )
 }
