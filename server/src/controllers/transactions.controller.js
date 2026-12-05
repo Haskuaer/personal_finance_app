@@ -5,7 +5,15 @@ import ErrorCode from '#utils/ErrorCode.js'
 
 const getTransactions = async (req, res, next) => {
 
-    const transactions = await prisma.transaction.findMany()
+    const transactions = await prisma.transaction.findMany({
+        include: {
+            subject: true,
+            category: true,
+            subcategory: true,
+            paidBy: true,
+            paidFor: true
+        }
+    })
 
     if (!transactions) {
         throw new HttpError(
@@ -25,6 +33,13 @@ const getTransaction = async (req, res, next) => {
     const transaction = await prisma.transaction.findUnique({
         where: {
             id: Number(id)
+        },
+        include: {
+            subject: true,
+            category: true,
+            subcategory: true,
+            paidBy: true,
+            paidFor: true
         }
     })
 
@@ -43,15 +58,15 @@ const createTransaction = async (req, res, next) => {
 
     const { 
         date,
-        subject,
-        amount,
-        category,
-        subcategory,
+        subjectId,
+        amountCents,
+        categoryId,
+        subcategoryId,
         description,
         isShared,
-        sharePercent,
-        paidBy,
-        paidFor,
+        shareBps,
+        paidById,
+        paidForId,
         isDebt,
         save 
     } = req.body
@@ -59,15 +74,15 @@ const createTransaction = async (req, res, next) => {
     const transaction = await prisma.transaction.create({
         data: {
             date: new Date(date),
-            subject,
-            amount,
-            category,
-            subcategory,
+            subjectId,
+            amountCents,
+            categoryId,
+            subcategoryId,
             description,
             share: isShared,
-            sharePercent,
-            paidBy,
-            paidFor,
+            shareBps,
+            paidById,
+            paidForId,
             debt: isDebt,
             save
         }
@@ -82,14 +97,14 @@ export const updateTransaction = async (req, res, next) => {
     const {
         date,
         subject,
-        amount,
+        amountCents,
         category,
         subcategory,
         description,
         isShared,
         paidBy,
         paidFor,
-        sharePercent,
+        shareBps,
         isDebt,
         save
     } = req.body
@@ -101,12 +116,12 @@ export const updateTransaction = async (req, res, next) => {
         data: {
             date: date !== undefined ? new Date(date) : undefined,
             subject,
-            amount,
+            amountCents,
             category,
             subcategory,
             description,
             share: isShared,
-            sharePercent,
+            shareBps,
             paidBy,
             paidFor,
             debt: isDebt,

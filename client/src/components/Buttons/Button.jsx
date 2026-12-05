@@ -17,16 +17,35 @@ export default function Button({
     onClick
 }) {
 
-    return (
-        <NavLink
-            to={path}
-            onClick={onClick}
-            className={({ isActive }) => cx('button', variant, shape, size, {
-                active: isActive
-            })}
-        >
-            {icon && <img src={icon} alt={alt ?? ''} />}
+    const content = (
+        <>
+            {icon && <img src={icon} alt={alt} />}
             {text}
-        </NavLink>
+        </>
+    )
+
+    if (path) {
+        return (
+            <NavLink
+                to={path}
+                onClick={onClick}
+                className={({ isActive }) => cx('button', variant, shape, size, {
+                    active: isActive
+                })}
+            >
+                {content}
+            </NavLink>
+        )
+    }
+
+    return (
+        <button
+            type={type}
+            className={cx('button', variant, size, shape)}
+            onClick={onClick}
+        >
+
+            {content}
+        </button>
     )
 }

@@ -30,6 +30,7 @@ const seedCategories = async () => {
         await prisma.category.create({
             data: {
                 name: category.name,
+                color: category.color,
                 subcategories: {
                     create: category.subcategories.map(name => ({
                         name
@@ -44,24 +45,66 @@ const seedCategories = async () => {
 
 const seedTransactions = async () => {
     for (const transaction of transactions) {
+
+        const subject = await prisma.subject.findFirst({
+            where: { name: transaction.subject }
+        })
+
+        const category = await prisma.category.findFirst({
+            where: { name: transaction.category }
+        })
+
+        if (!subject || !category) {
+            throw new Error(
+                `Subject or category not found: ${transaction.subject}, ${transaction.category}`
+            )
+        }
+
+        const subcategory = transaction.subcategory
+            ? await prisma.subcategory.findUnique({
+                where: {
+                    name_categoryId: {
+                        name: transaction.subcategory,
+                        categoryId: category.id
+                    }
+                }
+            })
+            : null
+
+        const paidBy = transaction.paidBy
+            ? await prisma.subject.findFirst({
+                where: { name: transaction.paidBy }
+            })
+            : null
+        
+        const paidFor = transaction.paidFor
+            ? await prisma.subject.findFirst({
+                where: { name: transaction.paidFor }
+            })
+            : null
+
         await prisma.transaction.create({
             data: {
                 date: new Date(),
-                subject: transaction.subject,
-                amount: transaction.amount,
-                category: transaction.category,
-                subcategory: transaction.subcategory,
+                amountCents: transaction.amountCents,
+                description: transaction.description ?? null,
+
+                subjectId: subject.id,
+                categoryId: category.id,
+                subcategoryId: subcategory?.id ?? null,
+
+                paidById: paidBy?.id ?? null,
+                paidForId: paidFor?.id ?? null,
+
                 share: transaction.share,
-                paidBy: transaction.paidBy,
-                paidFor: transaction.paidFor,
-                sharePercent: transaction.sharePercent,
+                shareBps: transaction.shareBps,
                 debt: transaction.debt,
                 save: transaction.save
             }
         })
     }
 
-    console.log('Transactions seeded 🔁')
+    console.log('Transactions seeded 💸')
 }
 
 async function main() {

@@ -63,6 +63,18 @@
     background-color: var(--color-text);
 }
 
+.category {
+    color: var(--category-color);
+    /* appearance: none;
+
+    background-image: url('@assets/icons/chevron_down.svg');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: var(--md);
+
+    padding-right: var(--xl); */
+}
+
 .buttonSection {
     display: flex;
     justify-content: end;

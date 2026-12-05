@@ -15,18 +15,28 @@ datasource db {
 
 model Transaction {
   id Int @id @default(autoincrement())
-  subject String
-  amount Int
-  category String
-  subcategory String
+  amountCents Int
   date DateTime
   description String?
   share Boolean
-  paidBy String?
-  paidFor String?
-  sharePercent Int?
+  shareBps Int?
   debt Boolean
   save Boolean
+
+  subjectId Int
+  subject Subject @relation(fields: [subjectId], references: [id])
+
+  categoryId Int
+  category Category @relation(fields: [categoryId], references: [id])
+
+  subcategoryId Int?
+  subcategory   Subcategory? @relation(fields: [subcategoryId], references: [id])
+
+  paidById Int?
+  paidBy Subject? @relation("PaidBy", fields: [paidById], references: [id])
+
+  paidForId Int?
+  paidFor Subject? @relation("PaidFor", fields: [paidForId], references: [id])
 }
 
 // Subject
@@ -35,6 +45,10 @@ model Subject {
   id Int @id @default(autoincrement())
   name String
   type SubjectType @default(Person)
+
+  transactions Transaction[]
+  paidByTransactions Transaction[] @relation("PaidBy")
+  paidForTransactions Transaction[] @relation("PaidFor")
 }
 
 enum SubjectType {
@@ -47,14 +61,20 @@ enum SubjectType {
 model Category {
   id Int @id @default(autoincrement())
   name String
+  color String @default("white")
+
   subcategories Subcategory[]
+  transactions Transaction[]
 }
 
 model Subcategory {
   id Int @id @default(autoincrement())
   name String
+
   categoryId Int
   category Category @relation(fields: [categoryId], references: [id])
+
+  transactions Transaction[]
 
   @@unique([name, categoryId])
 }

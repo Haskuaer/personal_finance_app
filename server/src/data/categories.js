@@ -1,6 +1,7 @@
 export const categories = [
     {
         name: 'Groceries',
+        color: '#4CAF50',
         subcategories: [
             'Food',
             'Snacks',
@@ -10,6 +11,7 @@ export const categories = [
     },
     {
         name: 'Housing',
+        color: '#EF4444',
         subcategories: [
             'Rent',
             'Electricity',
@@ -22,6 +24,7 @@ export const categories = [
     },
     {
         name: 'Service',
+        color: '#F59E0B',
         subcategories: [
             'Internet',
             'Phone',
@@ -33,6 +36,7 @@ export const categories = [
     },
     {
         name: 'Transport',
+        color: '#3B82F6',
         subcategories: [
             'Public',
             'Fuel',
@@ -41,6 +45,7 @@ export const categories = [
     },
     {
         name: 'Health',
+        color: '#EC4899',
         subcategories: [
             'Medicine',
             'Supplies',
@@ -53,6 +58,7 @@ export const categories = [
     },
     {
         name: 'Shopping',
+        color: '#14B8A6',
         subcategories: [
             'Clothing',
             'Electronics',
@@ -64,6 +70,7 @@ export const categories = [
     },
     {
         name: 'Cravings',
+        color: '#A855F7',
         subcategories: [
             'Restaurant',
             'Cafés',
@@ -74,6 +81,7 @@ export const categories = [
     },
     {
         name: 'Transfer',
+        color: '#a67116',
         subcategories: [
             'Internal',
             'External',
@@ -84,6 +92,7 @@ export const categories = [
     },
     {
         name: 'Income',
+        color: '#2c523e',
         subcategories: [
             'Salary',
             'Bonus',

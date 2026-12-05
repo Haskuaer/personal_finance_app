@@ -9,11 +9,12 @@
 - add x button for modal
 ~~- date formating~~
 ~~- unified menu and buttons~~
-- add list for form from database
-- set default display for additional values (desc, share etc.)
-- add color highligh for categories
+~~- add list for form from database~~
+~~- set default display for additional values (desc, share etc.)~~
+~~- add color highligh for categories~~
 - add edit mode for transactions
-- add currency and percent formating for transactions
+~~- add currency and percent formating for transactions~~
+- change symbols
 
 #Server
 

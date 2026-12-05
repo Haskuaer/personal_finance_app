@@ -7,7 +7,7 @@ import styles from './TransactionForm.module.css'
 import { getCategories } from '@api/transactions.api'
 import { getSubjects } from '@api/transactions.api'
 
-export default function TransactionForm() {
+export default function TransactionForm({ onSuccess }) {
 
     const [isShared, setIsShared] = useState(false)
     const [isDebt, setIsDebt] = useState(false)
@@ -15,8 +15,12 @@ export default function TransactionForm() {
     const [categoryId, setCategoryId] = useState(null)
     const [subjectId, setSubjectId] = useState(null)
 
-    const {data: categories, categoriesLoading, categoriesError} = useFetch(getCategories)
-    const {data: subjects, subjectsLoading, subjectsError} = useFetch(getSubjects)
+    const {data: categories, loading: categoriesLoading, error: categoriesError} = useFetch(getCategories)
+    const {data: subjects, loading: subjectsLoading, error: subjectsError} = useFetch(getSubjects)
+
+    const persons = subjects?.filter(
+        subject => subject.type === 'Person'
+    )
 
     const defaultCategory = categories?.find(
         category => category.name === 'Groceries'
@@ -52,6 +56,8 @@ export default function TransactionForm() {
         return <p>No subjects found</p>
     }
 
+    console.log(selectedCategory?.color)
+
     const handleSubmit = async (e) => {
         e.preventDefault()
 
@@ -59,30 +65,40 @@ export default function TransactionForm() {
         const values = Object.fromEntries(formData)
 
         const data = {
-            ...values,
 
-            amount: Number(values.amount),
+            date: values.date,
+            description: values.description || null,
 
-            category: Number(values.category),
-            subcategory: values.subcategory
-                ? Number(values.subcategory)
+            amountCents: Math.round(Number(values.amount) * 100),
+
+            subjectId: Number(values.subjectId),
+            categoryId: Number(values.categoryId),
+
+            subcategoryId: values.subcategoryId
+                ? Number(values.subcategoryId)
+                : null,
+
+            paidById: values.paidById
+                ? Number(values.paidById)
+                : null,
+
+            paidForId: values.paidForId
+                ? Number(values.paidForId)
                 : null,
 
             isShared,
             isDebt,
             save,
 
-            paidBy: values.paidBy ?? null,
-            paidFor: values.paidFor ?? null,
-
-            sharePercent: isShared && values.sharePercent
-                ? Number(values.sharePercent)
+            shareBps: isShared && values.sharePercent
+                ? Math.round(Number(values.sharePercent) * 100)
                 : null
         }
 
         try {
             const result = await createTransaction(data)
             console.log(result)
+            onSuccess?.()
         } catch (error) {
             console.error(error.message)
         }
@@ -106,7 +122,7 @@ export default function TransactionForm() {
                     <label>Subject</label>
                     <select
                         id="subject"
-                        name="subject"
+                        name="subjectId"
                         value={activeSubjectId}
                         onChange={e => setSubjectId(e.target.value)}
                         required
@@ -130,6 +146,8 @@ export default function TransactionForm() {
                         id="amount" 
                         name="amount"
                         type="number"
+                        step="0.01"
+                        required
                     />
                 </fieldset>
 
@@ -137,8 +155,10 @@ export default function TransactionForm() {
                     <label>Category</label>
                     <select 
                         id="category" 
-                        name="category"
+                        name="categoryId"
                         value={activeCategoryId}
+                        className={styles.category}
+                        style={{ '--category-color': selectedCategory?.color }}
                         onChange={e => setCategoryId(e.target.value)}
                         required 
                     >
@@ -147,6 +167,8 @@ export default function TransactionForm() {
                             <option
                                 key={category.id}
                                 value={category.id}
+                                className={styles.category}
+                                style={{ '--category-color': category.color }}
                             >
 
                                 {category.name}
@@ -160,7 +182,7 @@ export default function TransactionForm() {
                     <select
                         key={activeCategoryId}
                         id="subcategory"
-                        name="subcategory"
+                        name="subcategoryId"
                         defaultValue={subcategories[0]?.id ?? ''}
                         disabled={!activeCategoryId || subcategories.length === 0}
                     >
@@ -182,11 +204,18 @@ export default function TransactionForm() {
 
                 <fieldset className={styles.item} disabled={!isShared && !isDebt}>
                     <label>Paid By</label>
-                    <input
+                    <select
                         id="paidBy"
-                        name="paidBy"
-                        type="text" 
-                    />
+                        name="paidById"
+                        defaultValue=""
+                    >
+
+                        {persons.map(person => (
+                            <option key={person.id} value={person.id}>
+                                {person.name}
+                            </option>
+                        ))}
+                    </select>
                 </fieldset>
 
                 <fieldset 
@@ -195,11 +224,18 @@ export default function TransactionForm() {
                 >
 
                     <label>Paid For</label>
-                    <input
+                    <select
                         id="paidFor"
-                        name="paidFor"
-                        type="text" 
-                    />
+                        name="paidForId"
+                        defaultValue=""
+                    >
+
+                        {persons.map(person => (
+                            <option key={person.id} value={person.id}>
+                                {person.name}
+                            </option>
+                        ))}
+                    </select>
                 </fieldset>
 
                 <fieldset 
@@ -211,7 +247,11 @@ export default function TransactionForm() {
                     <input
                         id="sharePercent"
                         name="sharePercent"
-                        type="number" 
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        max="100"
+                        required={isShared}
                     />
                 </fieldset>
 

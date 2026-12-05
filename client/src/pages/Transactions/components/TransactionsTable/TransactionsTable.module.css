@@ -24,3 +24,7 @@
 .date {
     white-space: nowrap;
 }
+
+.category {
+    color: var(--category-color);
+}

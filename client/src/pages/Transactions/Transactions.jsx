@@ -2,7 +2,8 @@ import { useState } from 'react'
 
 import styles from './Transactions.module.css'
 import images from '@assets/icons/index.js'
-
+import { useFetch } from '@hooks/useFetch.js'
+import { getTransactions } from '@api/transactions.api.js'
 import Button from '@components/Buttons/Button.jsx'
 import Modal from '@components/Modal/Modal.jsx'
 import TransactionsTable from './components/TransactionsTable/TransactionsTable.jsx'
@@ -12,6 +13,7 @@ import TransactionForm from './components/TransactionForm.jsx'
 export default function Transactions() {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const { data, loading, error, refetch } = useFetch(getTransactions)
 
     return (
         <>
@@ -49,7 +51,7 @@ export default function Transactions() {
                 />
             </section>
 
-            <TransactionsTable />
+            <TransactionsTable data={data} loading={loading} error={error}/>
 
             <Modal 
                 isOpen={isModalOpen} 
@@ -60,7 +62,10 @@ export default function Transactions() {
                 text="Add manually a new transaction"
             >
 
-                <TransactionForm />
+                <TransactionForm onSuccess={() => {
+                    refetch()
+                    setIsModalOpen(false)
+                }} />
                 
             </Modal>
         </>
