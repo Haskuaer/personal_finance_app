@@ -1,19 +1,17 @@
 import styles from './TransactionsTable.module.css'
 
-export default function TransactionsHeader() {
+export default function TableHeader() {
     return(
         <thead>
             <tr>
                 <td>Date</td>
                 <td>Subject</td>
-                <td>Amount</td>
                 <td>Category</td>
-                <td>Subcategory</td>
+                <td>Amount</td>
+                <td>Paid By/For</td>
                 <td>Description</td>
-                <td>Share</td>
-                <td>Share%</td>
-                <td>Debt</td>
-                <td>Save</td>
+                <td>Flags</td>
+                <td>Actions</td>
             </tr>
         </thead>
     )

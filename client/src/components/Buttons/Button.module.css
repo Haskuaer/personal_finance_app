@@ -76,13 +76,17 @@
     border: 1px solid var(--color-primary);
 }
 
-.outline {
+.outline:hover {
     background-color: var(--color-primary)
 }
 
 .ghost {
     background-color: transparent;
 }
+
+/* .ghost:hover {
+    border: 1px solid var(--color-primary);
+} */
 
 
 /* Shapes */

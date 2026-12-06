@@ -16,8 +16,11 @@
   --color-accent-dark: #1A1A1A;
   --color-accent-dark2: #141414;
   --color-accent-light: #e6e6e6ad;
+  --color-danger: #c00000;
+  --color-danger-hover: #8f0101;
   --color-bg: #1F1F1F;
   --color-text: #e6e6e6;
+  --color-text-dimm: #adadad;
 
   /* Spacing */
   --xs: 4px;

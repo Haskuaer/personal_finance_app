@@ -1,5 +1,9 @@
 export const subjects = [
     {
+        name: 'Me',
+        type: 'Person'
+    },
+    {
         name: 'Adam',
         type: 'Person'
     },

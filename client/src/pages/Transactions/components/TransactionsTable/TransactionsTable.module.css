@@ -3,9 +3,10 @@
     border-collapse: collapse;
 }
 
-.transactionsTable thead {
-    background-color: var(--color-primary-hover);
+.transactionsTable thead tr td {
+    /* background-color: var(--color-primary-hover); */
     font-weight: bold;
+    padding: var(--md) var(--lg)
 }
 
 .transactionsTable tr {
@@ -27,4 +28,27 @@
 
 .category {
     color: var(--category-color);
+}
+
+.doubleCell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--xs);
+    /* text-align: left; */
+}
+
+.topIndex {
+    font-size: var(--md);
+}
+
+.bottomIndex {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+.flexCell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--xs);
 }
