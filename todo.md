@@ -15,6 +15,7 @@
 - add edit mode for transactions
 ~~- add currency and percent formating for transactions~~
 - change symbols
+- add section for buttons in general modal
 
 #Server
 

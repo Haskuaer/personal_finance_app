@@ -4,14 +4,14 @@ export default function TableHeader() {
     return(
         <thead>
             <tr>
-                <td>Date</td>
-                <td>Subject</td>
-                <td>Category</td>
-                <td>Amount</td>
-                <td>Paid By/For</td>
-                <td>Description</td>
-                <td>Flags</td>
-                <td>Actions</td>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Paid By/For</th>
+                <th>Description</th>
+                <th>Flags</th>
+                <th>Actions</th>
             </tr>
         </thead>
     )

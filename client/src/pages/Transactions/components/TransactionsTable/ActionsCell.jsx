@@ -2,7 +2,8 @@ import styles from './TransactionsTable.module.css'
 import icons from '@assets/icons/index.js'
 import Button from '@components/Buttons/Button.jsx'
 
-export default function ActionsCell () {
+export default function ActionsCell ({ id, onAction }) {
+
     return (
         <div className={styles.flexCell}>
             <Button 
@@ -11,6 +12,7 @@ export default function ActionsCell () {
                 variant="primary"
                 shape="circle"
                 size="small"
+                onClick={() => onAction('details', id)}
             />
 
             <Button 
@@ -19,6 +21,7 @@ export default function ActionsCell () {
                 variant="primary"
                 shape="circle"
                 size="small"
+                onClick={() => onAction('edit', id)}
             />
 
             <Button 
@@ -27,6 +30,7 @@ export default function ActionsCell () {
                 variant="danger"
                 shape="circle"
                 size="small"
+                onClick={() => onAction('delete', id)}
             />
         </div>
     )

@@ -8,9 +8,23 @@ import ActionsCell from './ActionsCell.jsx'
 import Button from '@components/Buttons/Button.jsx'
 import styles from './TransactionsTable.module.css'
 
-export default function TableRow(props) {
+export default function TableRow({ transaction, onAction }) {
 
-    const { date, subject, amount, category, subcategory, paidBy, paidFor, description, share, shareBps, debt, save } = props;
+    const {
+        id,
+        date,
+        subject,
+        amountCents: amount,
+        category,
+        subcategory,
+        paidBy,
+        paidFor,
+        description,
+        share,
+        shareBps,
+        debt,
+        save
+    } = transaction
 
     const showButton = (
         <Button 
@@ -20,6 +34,10 @@ export default function TableRow(props) {
             size="small"
         />
     )
+
+    const effective = share
+        ? effectiveAmount(amount, shareBps)
+        : amount
 
     return(
         <tr>
@@ -38,7 +56,11 @@ export default function TableRow(props) {
             <td id="amount">
                 <DoubleCell
                     topIndex={formatAmount(amount)}
-                    bottomIndex={formatAmount(effectiveAmount(amount, shareBps))}
+                    bottomIndex={
+                        effective !== amount
+                            ? formatAmount(effective)
+                            : null
+                    }
                 />
             </td>
 
@@ -60,7 +82,7 @@ export default function TableRow(props) {
             </td>
 
             <td id="actions">
-                <ActionsCell />
+                <ActionsCell id={id} onAction={onAction}/>
             </td>
         </tr>
     )

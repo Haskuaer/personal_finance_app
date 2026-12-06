@@ -14,6 +14,7 @@ export default function Button({
     shape,
     size = 'medium',
     type,
+    disabled,
     onClick
 }) {
 
@@ -32,6 +33,8 @@ export default function Button({
                 className={({ isActive }) => cx('button', variant, shape, size, {
                     active: isActive
                 })}
+
+                disabled={disabled}
             >
                 {content}
             </NavLink>
@@ -43,6 +46,7 @@ export default function Button({
             type={type}
             className={cx('button', variant, size, shape)}
             onClick={onClick}
+            disabled={disabled}
         >
 
             {content}
