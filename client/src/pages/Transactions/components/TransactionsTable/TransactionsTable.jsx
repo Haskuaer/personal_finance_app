@@ -1,7 +1,7 @@
 import styles from './TransactionsTable.module.css'
 
-import TableHeader from './TableHeader.jsx'
-import TableRow from './TableRow.jsx'
+import TableHeader from './components/TableHeader.jsx'
+import TableRow from './components/TableRow.jsx'
 
 export default function TransactionsTable({ data, loading, error, onAction }) {
 

@@ -77,7 +77,6 @@
 
 .buttonSection {
     display: flex;
-    justify-content: end;
+    justify-content: space-between;
     margin-top: var(--md);
-    gap: var(--md);
 }

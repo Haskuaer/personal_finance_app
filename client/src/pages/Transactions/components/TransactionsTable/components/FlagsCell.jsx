@@ -1,4 +1,4 @@
-import styles from './TransactionsTable.module.css'
+import styles from '../TransactionsTable.module.css'
 import icons from '@assets/icons/index.js'
 import Button from '@components/Buttons/Button.jsx'
 

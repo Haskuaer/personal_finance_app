@@ -4,12 +4,11 @@ import { useFetch } from '@hooks/useFetch.js'
 import {
     getCategories,
     getSubjects,
-    createTransaction
 } from '@api/transactions.api.js'
 
 import { buildTransactionPayload } from '../utils/buildTransactionPayload.js'
 
-export function useTransactionForm({ onSuccess }) {
+export function useTransactionForm({ onSuccess, action }) {
 
     const [isShared, setIsShared] = useState(false)
     const [isDebt, setIsDebt] = useState(false)
@@ -79,7 +78,7 @@ export function useTransactionForm({ onSuccess }) {
                 save
             })
 
-            await createTransaction(payload)
+            await action(payload)
 
             onSuccess?.()
 

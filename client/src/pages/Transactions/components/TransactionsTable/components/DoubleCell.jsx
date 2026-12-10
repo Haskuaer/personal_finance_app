@@ -1,4 +1,4 @@
-import styles from './TransactionsTable.module.css'
+import styles from '../TransactionsTable.module.css'
 
 export default function DoubleCell ({ topIndex, bottomIndex }) {
     return(

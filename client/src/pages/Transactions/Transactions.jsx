@@ -6,16 +6,24 @@ import { getTransactions, deleteTransaction } from '@api/transactions.api.js'
 import Button from '@components/Buttons/Button.jsx'
 import Modal from '@components/Modal/Modal.jsx'
 import TransactionsTable from './components/TransactionsTable/TransactionsTable.jsx'
-import TransactionForm from './components/TransactionForm/TransactionForm.jsx'
+import AddModal from './components/Modals/AddModal.jsx'
+import EditModal from './components/Modals/EditModal.jsx'
 
 
 export default function Transactions() {
 
     const [modal, setModal] = useState(null)
+
     const [isDeleting, setIsDeleting] = useState(false)
     const [deleteError, setDeleteError] = useState(null)
 
     const { data, loading, error, refetch } = useFetch(getTransactions)
+
+    const selectedTransaction = (data == null || modal?.type !=='edit' || modal?.id == null)
+            ? null
+            : data.find(
+                transaction => transaction.id === modal.id
+            )
 
     const openModal = (type, id = null) => {
         setModal({ type, id })
@@ -31,6 +39,7 @@ export default function Transactions() {
     }
 
     const handleDelete = async () => {
+
         if (modal?.type !== 'delete' || modal.id == null || isDeleting) {
             return
         }
@@ -42,6 +51,7 @@ export default function Transactions() {
             await deleteTransaction(modal.id)
 
             handleSuccess()
+
         } catch (error) {
             setDeleteError(error.message)
         } finally {
@@ -92,18 +102,9 @@ export default function Transactions() {
                 onAction={openModal}
             />
 
-            <Modal 
-                isOpen={modal?.type === 'add'} 
-                onClose={closeModal}
-                icon={images.transaction}
-                alt="add transaction icon"
-                header="Add transaction"
-                text="Add manually a new transaction"
-            >
+            <AddModal isOpen={modal?.type === 'add'} onClose={closeModal} onSuccess={handleSuccess}/>
 
-                <TransactionForm onSuccess={handleSuccess} />
-                
-            </Modal>
+            <EditModal isOpen={modal?.type === 'edit'} onClose={closeModal} onSuccess={handleSuccess} transaction={selectedTransaction} />
 
             <Modal
                 isOpen={modal?.type === 'delete'}

@@ -6,7 +6,7 @@ import FlagsCell from './FlagsCell.jsx'
 import DoubleCell from './DoubleCell.jsx'
 import ActionsCell from './ActionsCell.jsx'
 import Button from '@components/Buttons/Button.jsx'
-import styles from './TransactionsTable.module.css'
+import styles from '../TransactionsTable.module.css'
 
 export default function TableRow({ transaction, onAction }) {
 
