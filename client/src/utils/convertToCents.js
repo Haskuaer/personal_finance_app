@@ -7,7 +7,11 @@ export function convertToCents(amount) {
     }
     
     const [integer, fractional = "00"] = amount.split(".")
-    const result = integer + fractional.padEnd(2, "0")
+    const result = Number(integer + fractional.padEnd(2, "0"))
 
-    return Number(result)
+    if (result > 2147483647 || result < -2147483648) {
+        throw new Error('Amount out of range')
+    }
+
+    return result
 }

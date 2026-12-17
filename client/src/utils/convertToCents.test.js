@@ -34,4 +34,25 @@ describe('convertToCents', () => {
         expect(() => convertToCents(input))
             .toThrow('Invalid amount format')
     })
+
+    it.each([
+        ["21474836.46", 2147483646],
+        ["21474836.47", 2147483647],
+        ["-21474836.47", -2147483647],
+        ["-21474836.48", -2147483648]
+    ])('accepts boundary amount %s', (input, expected) => {
+        
+        const result = convertToCents(input)
+
+        expect(result).toBe(expected)
+    })
+
+    it.each([
+        "21474836.48",
+        "-21474836.49"
+    ])('rejects out-of-range amount %s', (input) => {
+
+        expect(() => convertToCents(input))
+            .toThrow('Amount out of range')
+    })
 })
