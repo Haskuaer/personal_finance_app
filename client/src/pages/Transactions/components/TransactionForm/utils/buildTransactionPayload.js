@@ -1,3 +1,5 @@
+import { convertToCents } from '@utils/convertToCents.js'
+
 export function buildTransactionPayload(
     values,
     { isShared, isDebt, save }
@@ -6,7 +8,7 @@ export function buildTransactionPayload(
         date: values.date,
         description: values.description || null,
 
-        amountCents: Math.round(Number(values.amount) * 100),
+        amountCents: convertToCents(values.amount),
 
         subjectId: Number(values.subjectId),
         categoryId: Number(values.categoryId),

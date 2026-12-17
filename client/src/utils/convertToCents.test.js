@@ -3,6 +3,9 @@ import { convertToCents } from './convertToCents.js'
 
 describe('convertToCents', () => {
 
+    // Verify accurate conversion of valid monetary amounts
+    // without floating-point arithmetic.
+
     it.each([
         ["13.84", 1384],
         ["13.8", 1380],
@@ -20,6 +23,9 @@ describe('convertToCents', () => {
         expect(result).toBe(expected)
     })
 
+    // Ensure that unsupported formats and data types
+    // are rejected before conversion.
+
     it.each([
         "",
         "abc",
@@ -35,6 +41,9 @@ describe('convertToCents', () => {
             .toThrow('Invalid amount format')
     })
 
+    // Verify that values within the signed 32-bit integer
+    // boundaries are accepted.
+
     it.each([
         ["21474836.46", 2147483646],
         ["21474836.47", 2147483647],
@@ -46,6 +55,9 @@ describe('convertToCents', () => {
 
         expect(result).toBe(expected)
     })
+
+    // Prevent amounts exceeding the database integer range
+    // from being accepted.
 
     it.each([
         "21474836.48",
