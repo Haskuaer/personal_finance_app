@@ -3,7 +3,10 @@ import styles from '../TransactionForm.module.css'
 export default function SettlementsFields({
     persons,
     isShared,
-    isDebt 
+    isDebt,
+    initialPaidById,
+    initialPaidForId,
+    initialSharePercent
 }) {
     const hasSettlement = isShared || isDebt
 
@@ -18,7 +21,10 @@ export default function SettlementsFields({
                 <select
                     id="paidBy"
                     name="paidById"
-                    defaultValue=""
+                    defaultValue={
+                        initialPaidById
+                        ?? ""
+                    }
                     required={hasSettlement}
                 >
 
@@ -39,7 +45,10 @@ export default function SettlementsFields({
                 <select
                     id="paidFor"
                     name="paidForId"
-                    defaultValue=""
+                    defaultValue={
+                        initialPaidForId
+                        ?? ""
+                    }
                     required={hasSettlement}
                 >
 
@@ -61,6 +70,10 @@ export default function SettlementsFields({
                     id="sharePercent"
                     name="sharePercent"
                     type="number"
+                    defaultValue={
+                        initialSharePercent
+                        ?? ""
+                    }
                     step="0.01"
                     min="0"
                     max="100"

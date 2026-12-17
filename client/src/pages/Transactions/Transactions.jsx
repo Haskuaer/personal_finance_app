@@ -102,9 +102,18 @@ export default function Transactions() {
                 onAction={openModal}
             />
 
-            <AddModal isOpen={modal?.type === 'add'} onClose={closeModal} onSuccess={handleSuccess}/>
+            <AddModal 
+                isOpen={modal?.type === 'add'} 
+                onClose={closeModal} 
+                onSuccess={handleSuccess}
+            />
 
-            <EditModal isOpen={modal?.type === 'edit'} onClose={closeModal} onSuccess={handleSuccess} transaction={selectedTransaction} />
+            <EditModal 
+                isOpen={modal?.type === 'edit'} 
+                onClose={closeModal} 
+                onSuccess={handleSuccess} 
+                transaction={selectedTransaction} 
+            />
 
             <Modal
                 isOpen={modal?.type === 'delete'}

@@ -8,14 +8,14 @@ import {
 
 import { buildTransactionPayload } from '../utils/buildTransactionPayload.js'
 
-export function useTransactionForm({ onSuccess, action }) {
+export function useTransactionForm({ onSuccess, action, initialValues }) {
 
-    const [isShared, setIsShared] = useState(false)
-    const [isDebt, setIsDebt] = useState(false)
-    const [save, setSave] = useState(false)
+    const [isShared, setIsShared] = useState(initialValues?.share ?? false)
+    const [isDebt, setIsDebt] = useState(initialValues?.debt ?? false)
+    const [save, setSave] = useState(initialValues?.save ?? false)
 
-    const [categoryId, setCategoryId] = useState(null)
-    const [subjectId, setSubjectId] = useState(null)
+    const [categoryId, setCategoryId] = useState(initialValues?.categoryId ?? null)
+    const [subjectId, setSubjectId] = useState(initialValues?.subjectId ?? null)
 
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [submitError, setSubmitError] = useState(null)
@@ -77,6 +77,8 @@ export function useTransactionForm({ onSuccess, action }) {
                 isDebt,
                 save
             })
+
+            console.log(payload)
 
             await action(payload)
 

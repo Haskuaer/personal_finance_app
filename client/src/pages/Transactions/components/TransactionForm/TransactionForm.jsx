@@ -7,9 +7,9 @@ import styles from './TransactionForm.module.css'
 
 import {useTransactionForm} from './hooks/useTransactionForm.js'
 
-export default function TransactionForm({ onSuccess, action, purpose, onClose }) {
+export default function TransactionForm({ onSuccess, action, initialValues, purpose, onClose }) {
 
-    const form = useTransactionForm({ onSuccess, action })
+    const form = useTransactionForm({ onSuccess, action, initialValues })
 
 
     if (form.loading) return <p>Loading...</p>
@@ -33,6 +33,8 @@ export default function TransactionForm({ onSuccess, action, purpose, onClose })
                     subjects={form.subjects}
                     activeSubjectId={form.activeSubjectId}
                     onSubjectChange={form.setSubjectId}
+                    initialDate={initialValues?.date}
+                    initialAmount={initialValues?.amount}
                 />
 
                 <CategoryFields
@@ -41,6 +43,8 @@ export default function TransactionForm({ onSuccess, action, purpose, onClose })
                     activeCategoryId={form.activeCategoryId}
                     selectedCategory={form.selectedCategory}
                     onCategoryChange={form.setCategoryId}
+                    initialCategoryId={initialValues?.categoryId}
+                    initialSubcategoryId={initialValues?.subcategoryId}
                 />
 
                 <fieldset 
@@ -54,6 +58,9 @@ export default function TransactionForm({ onSuccess, action, purpose, onClose })
                     persons={form.persons}
                     isShared={form.isShared}
                     isDebt={form.isDebt}
+                    initialPaidById={initialValues?.paidById}
+                    initialPaidForId={initialValues?.paidForId}
+                    initialSharePercent={initialValues?.sharePercent}
                 />
 
                 <fieldset 
@@ -69,6 +76,7 @@ export default function TransactionForm({ onSuccess, action, purpose, onClose })
                     <textarea
                         id="description"
                         name="description"
+                        defaultValue={initialValues?.description}
                     />
                 </fieldset>
 

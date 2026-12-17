@@ -1,6 +1,7 @@
 import Modal from '@components/Modal/Modal.jsx'
 import icons from '@assets/icons/index.js'
 import { updateTransaction } from '@api/transactions.api.js'
+import buildTransactionInitialValues from '../TransactionForm/utils/buildTransactionInitialValues.js'
 import TransactionForm from '../TransactionForm/TransactionForm.jsx'
 
 export default function EditModal({isOpen, onClose, onSuccess, transaction}) {
@@ -23,6 +24,7 @@ export default function EditModal({isOpen, onClose, onSuccess, transaction}) {
                 && <TransactionForm 
                     onSuccess={onSuccess} 
                     action={actionWrapper} 
+                    initialValues={buildTransactionInitialValues(transaction)}
                     purpose="update" 
                     onClose={onClose}
             />}

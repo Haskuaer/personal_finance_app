@@ -5,8 +5,15 @@ export default function CategoryFields({
     subcategories,
     activeCategoryId,
     selectedCategory,
-    onCategoryChange
+    onCategoryChange,
+    initialSubcategoryId
 }) {
+
+    const defaultSubcategoryId = subcategories.some(
+        subcategory => subcategory.id === initialSubcategoryId
+    )
+        ? initialSubcategoryId
+        : subcategories[0]?.id ?? ''
 
     return (
         <>
@@ -44,7 +51,7 @@ export default function CategoryFields({
                     key={activeCategoryId}
                     id="subcategory"
                     name="subcategoryId"
-                    defaultValue={subcategories[0]?.id ?? ''}
+                    defaultValue={defaultSubcategoryId}
                     disabled={!activeCategoryId || subcategories.length === 0}
                 >
                     {subcategories.map(subcategory => (

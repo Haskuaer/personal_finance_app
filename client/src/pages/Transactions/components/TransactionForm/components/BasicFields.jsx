@@ -3,7 +3,9 @@ import styles from '../TransactionForm.module.css'
 export default function BasicFields({ 
     subjects,
     activeSubjectId,
-    onSubjectChange
+    onSubjectChange,
+    initialDate,
+    initialAmount
 }) {
     return (
         <>
@@ -14,7 +16,10 @@ export default function BasicFields({
                     id="date"
                     name="date"
                     type="date"
-                    defaultValue={new Date().toLocaleDateString('sv-SE')} 
+                    defaultValue={
+                        initialDate
+                        ?? new Date().toLocaleDateString('sv-SE')
+                    } 
                     required
                 />
             </fieldset>
@@ -49,6 +54,10 @@ export default function BasicFields({
                     id="amount" 
                     name="amount"
                     type="number"
+                    defaultValue={
+                        initialAmount
+                        ?? ""
+                    }
                     step="0.01"
                     required
                 />
