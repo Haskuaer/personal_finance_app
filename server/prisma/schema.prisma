@@ -29,8 +29,8 @@ model Transaction {
   categoryId Int
   category Category @relation(fields: [categoryId], references: [id])
 
-  subcategoryId Int?
-  subcategory   Subcategory? @relation(fields: [subcategoryId], references: [id])
+  subcategoryId Int
+  subcategory   Subcategory @relation(fields: [subcategoryId], references: [id])
 
   paidById Int?
   paidBy Subject? @relation("PaidBy", fields: [paidById], references: [id])

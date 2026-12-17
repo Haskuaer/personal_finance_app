@@ -93,20 +93,22 @@ const createTransaction = async (req, res, next) => {
 
 export const updateTransaction = async (req, res, next) => {
 
+    console.log('Request body: ', req.body)
+
     const { id } = req.params
     const {
-        date,
-        subject,
         amountCents,
-        category,
-        subcategory,
+        date,
         description,
-        isShared,
-        paidBy,
-        paidFor,
+        share,
         shareBps,
-        isDebt,
-        save
+        debt,
+        save,
+        subjectId,
+        categoryId,
+        subcategoryId,
+        paidById,
+        paidForId
     } = req.body
 
     const transaction = await prisma.transaction.update({
@@ -115,17 +117,17 @@ export const updateTransaction = async (req, res, next) => {
         },
         data: {
             date: date !== undefined ? new Date(date) : undefined,
-            subject,
             amountCents,
-            category,
-            subcategory,
             description,
-            share: isShared,
+            share,
             shareBps,
-            paidBy,
-            paidFor,
-            debt: isDebt,
-            save
+            debt,
+            save,
+            subjectId,
+            categoryId,
+            subcategoryId,
+            paidById,
+            paidForId
         }
     })
         
