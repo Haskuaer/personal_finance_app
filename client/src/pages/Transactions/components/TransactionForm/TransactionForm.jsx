@@ -56,8 +56,8 @@ export default function TransactionForm({ onSuccess, action, initialValues, purp
 
                 <SettlementFields
                     persons={form.persons}
-                    isShared={form.isShared}
-                    isDebt={form.isDebt}
+                    isShared={form.share}
+                    isDebt={form.debt}
                     initialPaidById={initialValues?.paidById}
                     initialPaidForId={initialValues?.paidForId}
                     initialSharePercent={initialValues?.sharePercent}
@@ -81,11 +81,11 @@ export default function TransactionForm({ onSuccess, action, initialValues, purp
                 </fieldset>
 
                 <FlagFields 
-                    isShared={form.isShared}
-                    isDebt={form.isDebt}
+                    share={form.share}
+                    debt={form.debt}
                     save={form.save}
                     onShareChange={form.handleShareChange}
-                    onDebtChange={form.setIsDebt}
+                    onDebtChange={form.setDebt}
                     onSaveChange={form.setSave}
                 />
 

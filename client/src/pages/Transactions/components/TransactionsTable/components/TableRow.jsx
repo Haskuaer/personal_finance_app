@@ -66,7 +66,7 @@ export default function TableRow({ transaction, onAction }) {
 
             <td id="transactionParties">
                 {
-                    share
+                    share || debt
                         ? <DoubleCell 
                             topIndex={`${paidBy?.name} - ${paidFor?.name}`} 
                             bottomIndex={formatPercent(shareBps)} 

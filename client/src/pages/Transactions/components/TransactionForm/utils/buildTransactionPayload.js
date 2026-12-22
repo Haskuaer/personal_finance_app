@@ -2,7 +2,7 @@ import { convertToCents } from '@utils/convertToCents.js'
 
 export function buildTransactionPayload(
     values,
-    { isShared, isDebt, save }
+    { share, debt, save }
 ) {
     return {
         date: values.date,
@@ -25,11 +25,11 @@ export function buildTransactionPayload(
             ? Number(values.paidForId)
             : null,
 
-        isShared,
-        isDebt,
+        share,
+        debt,
         save,
 
-        shareBps: isShared && values.sharePercent
+        shareBps: share && values.sharePercent
             ? Math.round(Number(values.sharePercent) * 100)
             : null
     }

@@ -44,7 +44,8 @@ model Transaction {
 model Subject {
   id Int @id @default(autoincrement())
   name String
-  type SubjectType @default(Person)
+  type SubjectType
+  isOwner Boolean @default(false)
 
   transactions Transaction[]
   paidByTransactions Transaction[] @relation("PaidBy")

@@ -1,7 +1,8 @@
 export const subjects = [
     {
         name: 'Me',
-        type: 'Person'
+        type: 'Person',
+        isOwner: true
     },
     {
         name: 'Adam',

@@ -16,8 +16,8 @@ describe('buildTransactionPayload', () => {
     }
 
     const validFlags = {
-        isShared: true,
-        isDebt: true,
+        share: true,
+        debt: true,
         save: false
     }
 
@@ -48,8 +48,8 @@ describe('buildTransactionPayload', () => {
             paidById: 13,
             paidForId: 15,
             shareBps: 5000,
-            isShared: true,
-            isDebt: true,
+            share: true,
+            debt: true,
             save: false
         })
     })
@@ -68,8 +68,8 @@ describe('buildTransactionPayload', () => {
         }
         const flags = {
             ...validFlags,
-            isShared: false,
-            isDebt: false
+            share: false,
+            debt: false
         }
 
         // Act
@@ -169,7 +169,7 @@ describe('buildTransactionPayload', () => {
         }
         const flags = {
             ...validFlags,
-            isShared: false
+            share: false
         }
 
         // Act

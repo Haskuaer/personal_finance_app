@@ -10,8 +10,8 @@ import { buildTransactionPayload } from '../utils/buildTransactionPayload.js'
 
 export function useTransactionForm({ onSuccess, action, initialValues }) {
 
-    const [isShared, setIsShared] = useState(initialValues?.share ?? false)
-    const [isDebt, setIsDebt] = useState(initialValues?.debt ?? false)
+    const [share, setShare] = useState(initialValues?.share ?? false)
+    const [debt, setDebt] = useState(initialValues?.debt ?? false)
     const [save, setSave] = useState(initialValues?.save ?? false)
 
     const [categoryId, setCategoryId] = useState(initialValues?.categoryId ?? null)
@@ -55,8 +55,8 @@ export function useTransactionForm({ onSuccess, action, initialValues }) {
     const activeSubjectId = subjectId ?? defaultSubject?.id ?? ''
 
     const handleShareChange = (checked) => {
-        setIsShared(checked)
-        setIsDebt(checked)
+        setShare(checked)
+        setDebt(checked)
     }
 
     const handleSubmit = async (e) => {
@@ -72,9 +72,11 @@ export function useTransactionForm({ onSuccess, action, initialValues }) {
             setIsSubmitting(true)
             setSubmitError(null)
 
+            console.log('Form data: ', values)
+
             const payload = buildTransactionPayload(values, {
-                isShared,
-                isDebt,
+                share,
+                debt,
                 save
             })
 
@@ -107,12 +109,12 @@ export function useTransactionForm({ onSuccess, action, initialValues }) {
         activeSubjectId,
         setSubjectId,
 
-        isShared,
-        isDebt,
+        share,
+        debt,
         save,
 
         handleShareChange,
-        setIsDebt,
+        setDebt,
         setSave,
 
         handleSubmit,

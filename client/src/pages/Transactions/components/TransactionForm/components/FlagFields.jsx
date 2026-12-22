@@ -1,8 +1,8 @@
 import styles from '../TransactionForm.module.css'
 
 export default function FlagFields({
-    isShared,
-    isDebt,
+    share,
+    debt,
     save,
     onShareChange,
     onDebtChange,
@@ -13,7 +13,7 @@ export default function FlagFields({
             <label>
                 <input 
                     type="checkbox"
-                    checked={isShared}
+                    checked={share}
                     onChange={e => onShareChange(e.target.checked)}
                 />
                 Shared
@@ -22,7 +22,7 @@ export default function FlagFields({
             <label>
                 <input 
                     type="checkbox"
-                    checked={isDebt}
+                    checked={debt}
                     onChange={e => onDebtChange(e.target.checked)}
                 />
                 Debt

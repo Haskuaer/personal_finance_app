@@ -13,14 +13,9 @@ const clearDatabase = async () => {
 }
 
 const seedSubjects = async () => {
-    for (const subject of subjects) {
-        await prisma.subject.createMany({
-            data: {
-                name: subject.name,
-                type: subject.type
-            }
+    await prisma.subject.createMany({
+        data: subjects
     })
-    }
 
     console.log('Subjects seeded 🤵')
 }

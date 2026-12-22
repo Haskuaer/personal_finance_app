@@ -63,11 +63,11 @@ const createTransaction = async (req, res, next) => {
         categoryId,
         subcategoryId,
         description,
-        isShared,
+        share,
         shareBps,
         paidById,
         paidForId,
-        isDebt,
+        debt,
         save 
     } = req.body
 
@@ -79,11 +79,11 @@ const createTransaction = async (req, res, next) => {
             categoryId,
             subcategoryId,
             description,
-            share: isShared,
+            share,
             shareBps,
             paidById,
             paidForId,
-            debt: isDebt,
+            debt,
             save
         }
     })
