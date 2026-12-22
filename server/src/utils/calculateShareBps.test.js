@@ -10,7 +10,7 @@ describe('calculateShareBps', () => {
                 share: false,
                 debt: false,
                 shareBps: null,
-                isPaidByMe: null
+                isPaidByOwner: null
             },
             expected: 10000
         },
@@ -20,7 +20,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: true,
                 shareBps: 5000,
-                isPaidByMe: true
+                isPaidByOwner: true
             },
             expected: 5000
         },
@@ -30,7 +30,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: true,
                 shareBps: 3000,
-                isPaidByMe: false
+                isPaidByOwner: false
             },
             expected: 3000
         },
@@ -40,7 +40,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: true,
                 shareBps: 0,
-                isPaidByMe: true
+                isPaidByOwner: true
             },
             expected: 0
         },
@@ -50,7 +50,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: true,
                 shareBps: 10000,
-                isPaidByMe: false
+                isPaidByOwner: false
             },
             expected: 10000
         },
@@ -60,7 +60,7 @@ describe('calculateShareBps', () => {
                 share: false,
                 debt: true,
                 shareBps: null,
-                isPaidByMe: true
+                isPaidByOwner: true
             },
             expected: 0
         },
@@ -70,7 +70,7 @@ describe('calculateShareBps', () => {
                 share: false,
                 debt: true,
                 shareBps: null,
-                isPaidByMe: false
+                isPaidByOwner: false
             },
             expected: 10000
         },
@@ -83,7 +83,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: false,
                 shareBps: 5000,
-                isPaidByMe: true
+                isPaidByOwner: true
             },
             expected: Error
         },
@@ -93,7 +93,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: true,
                 shareBps: null,
-                isPaidByMe: true
+                isPaidByOwner: true
             },
             expected: Error
         },
@@ -103,7 +103,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: true,
                 shareBps: -100,
-                isPaidByMe: true
+                isPaidByOwner: true
             },
             expected: Error
         },
@@ -113,7 +113,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: true,
                 shareBps: 10100,
-                isPaidByMe: true
+                isPaidByOwner: true
             },
             expected: Error
         },
@@ -123,7 +123,7 @@ describe('calculateShareBps', () => {
                 share: true,
                 debt: true,
                 shareBps: 2500.5,
-                isPaidByMe: true
+                isPaidByOwner: true
             },
             expected: Error
         },
@@ -133,7 +133,7 @@ describe('calculateShareBps', () => {
                 share: false,
                 debt: true,
                 shareBps: null,
-                isPaidByMe: null
+                isPaidByOwner: null
             },
             expected: Error
         },

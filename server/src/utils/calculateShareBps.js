@@ -2,7 +2,7 @@ export function calculateShareBps({
     debt,
     share,
     shareBps,
-    isPaidByMe
+    isPaidByOwner
 }) {
     
     // Guard clauses
@@ -23,8 +23,8 @@ export function calculateShareBps({
     }
 
     // Debt transaction
-    if (typeof isPaidByMe !== 'boolean') 
+    if (typeof isPaidByOwner !== 'boolean') 
         throw new Error('Debt-only transaction requires a boolean isPaidByMe value')
 
-    return isPaidByMe ? 0: 10000
+    return isPaidByOwner ? 0: 10000
 }

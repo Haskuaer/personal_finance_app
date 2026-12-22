@@ -2,6 +2,7 @@ import prisma from '#config/prisma.js'
 import HttpStatus from '#utils/HttpStatus.js'
 import HttpError from '#utils/HttpError.js'
 import ErrorCode from '#utils/ErrorCode.js'
+import * as transactionService from '#services/transaction.service.js'
 
 const getTransactions = async (req, res, next) => {
 
@@ -56,37 +57,9 @@ const getTransaction = async (req, res, next) => {
 
 const createTransaction = async (req, res, next) => {
 
-    const { 
-        date,
-        subjectId,
-        amountCents,
-        categoryId,
-        subcategoryId,
-        description,
-        share,
-        shareBps,
-        paidById,
-        paidForId,
-        debt,
-        save 
-    } = req.body
+    const data = req.body
 
-    const transaction = await prisma.transaction.create({
-        data: {
-            date: new Date(date),
-            subjectId,
-            amountCents,
-            categoryId,
-            subcategoryId,
-            description,
-            share,
-            shareBps,
-            paidById,
-            paidForId,
-            debt,
-            save
-        }
-    })
+    const transaction = await transactionService.createTransaction(data)
 
     return res.status(HttpStatus.CREATED).json(transaction)
 }

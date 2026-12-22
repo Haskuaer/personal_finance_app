@@ -9,6 +9,7 @@
     "#data/*": "./src/data/*",
     "#middleware/*": "./src/middleware/*",
     "#routes/*": "./src/routes/*",
+    "#services/*": "./src/services/*",
     "#utils/*": "./src/utils/*"
   },
   "scripts": {
