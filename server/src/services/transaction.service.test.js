@@ -42,7 +42,8 @@ const validTransaction = {
 const createdTransaction = {
     ...validTransaction,
     id: 150,
-    date: new Date(validTransaction.date)
+    date: new Date(validTransaction.date),
+    settled: null
 }
 
 describe('createTransaction', () => {
@@ -67,25 +68,137 @@ describe('createTransaction', () => {
         expect(result).toEqual(createdTransaction)
     })
 
-    it('should normalize regular transaction data before saving', async () => {
+    it.each([
+        [
+            "Regular",
+            {
+                ...validTransaction, 
+                ownerShareBps: 5000
+            }, 
+            {
+                ...validTransaction, 
+                ownerShareBps: 10000, 
+                settled: null
+            }
+        ],
+        [
+            "Shared",
+            {
+                ...validTransaction, 
+                ownerShareBps: 3000,
+                share: true,
+                debt: true,
+                paidById: 13,
+                paidForId: 14
+            }, 
+            {
+                ...validTransaction, 
+                ownerShareBps: 3000,
+                share: true,
+                debt: true,
+                paidById: 13,
+                paidForId: 14,
+                settled: false
+            }, 
+        ],
+        [
+            "Debt paid by owner",
+            {
+                ...validTransaction, 
+                ownerShareBps: null, 
+                debt: true,
+                paidById: 13,
+                paidForId: 14
+            }, 
+            {
+                ...validTransaction, 
+                ownerShareBps: 0, 
+                debt: true,
+                paidById: 13,
+                paidForId: 14,
+                settled: false
+            }
+        ],
+        [
+            "Debt paid by another person",
+            {
+                ...validTransaction, 
+                ownerShareBps: null, 
+                debt: true,
+                paidById: 14,
+                paidForId: 13
+            }, 
+            {
+                ...validTransaction, 
+                ownerShareBps: 10000,
+                debt: true,
+                paidById: 14,
+                paidForId: 13,
+                settled: false
+            }
+        ]
+    ])('should normalize %s transaction data before saving', async (name, input, expected) => {
 
         // Arrange
         const owner = {...validOwner}
-        const data = {...validTransaction, ownerShareBps: 5000}
 
         getOwner.mockResolvedValue(owner)
         prisma.transaction.create.mockResolvedValue(createdTransaction)
 
         // Act
-        await createTransaction(data)
+        await createTransaction(input)
 
         // Assert
         expect(prisma.transaction.create).toHaveBeenCalledWith({
             data: {
-                ...data,
-                date: new Date(data.date),
-                ownerShareBps: 10000
+                ...expected,
+                date: new Date(expected.date)
             }
         })
+    })
+
+    it('should propagate owner retrieval errors without saving transaction', async () => {
+
+        // Arrange
+        getOwner.mockRejectedValue(new Error('Owner not found'))
+        
+        // Act & Assert
+        await expect(createTransaction(validTransaction))
+            .rejects.toThrow('Owner not found')
+
+        expect(prisma.transaction.create)
+            .not.toHaveBeenCalled()
+    })
+
+    it('should propagate owner share calculation errors without saving transaction', async () => {
+
+        // Arrange
+        const owner = {...validOwner}
+        const data = {...validTransaction, share: true, debt: false}
+        getOwner.mockResolvedValue(owner)
+
+        // Act & Assert
+        await expect(createTransaction(data))
+            .rejects.toThrow('Shared transaction must be a debt')
+
+        expect(prisma.transaction.create)
+            .not.toHaveBeenCalled()
+    })
+
+    it('should propagate database errors when saving transaction', async () => {
+
+        // Arrange
+        const owner = {...validOwner}
+        const data = {...validTransaction}
+
+        getOwner.mockResolvedValue(owner)
+        prisma.transaction.create.mockRejectedValue(new Error('Database connection failed'))
+
+        // Act & Assert
+        await expect(createTransaction(data))
+            .rejects.toThrow('Database connection failed')
+
+        expect(prisma.transaction.create)
+            .toHaveBeenCalledTimes(1)
     })
 })

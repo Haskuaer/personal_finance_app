@@ -25,7 +25,7 @@ const {
         ? null
         : paidById === owner.id
 
-    const calculatedShareBps = calculateOwnerShareBps({
+    const calculatedOwnerShareBps = calculateOwnerShareBps({
         debt,
         share,
         ownerShareBps,
@@ -41,10 +41,11 @@ const {
             subcategoryId,
             description,
             share,
-            ownerShareBps: calculatedShareBps,
+            ownerShareBps: calculatedOwnerShareBps,
             paidById,
             paidForId,
             debt,
+            settled: debt ? false : null,
             save
         }
     })
