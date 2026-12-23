@@ -2,27 +2,29 @@ export const transactions = [
     {
        date: new Date(),
         subject: 'Biedronka',
-        amountCents: 1382,
+        amountCents: -1382,
         category: 'Groceries',
         subcategory: 'Mix',
         share: false,
         paidBy: null,
         paidFor: null,
-        shareBps: null,
+        ownerShareBps: 10000,
         debt: false,
+        settled: null,
         save: false
     },
     {
         date: new Date(),
         subject: 'Lidl',
-        amountCents: 4299,
+        amountCents: -4299,
         category: 'Groceries',
         subcategory: 'Mix',
         share: true,
         paidBy: 'Me',
         paidFor: 'Anna',
-        shareBps: 5000,
+        ownerShareBps: 5000,
         debt: true,
+        settled: false,
         save: false
     },
     {
@@ -34,8 +36,23 @@ export const transactions = [
         share: false,
         paidBy: null,
         paidFor: null,
-        shareBps: null,
+        ownerShareBps: 10000,
         debt: false,
+        settled: null,
         save: true
+    },
+    {
+        date: new Date(),
+        subject: 'Lidl',
+        amountCents: -3500,
+        category: 'Groceries',
+        subcategory: 'Mix',
+        share: false,
+        paidBy: 'Anna',
+        paidFor: 'Me',
+        ownerShareBps: 10000,
+        debt: true,
+        settled: true,
+        save: false
     }
 ]

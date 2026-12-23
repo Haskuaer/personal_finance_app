@@ -29,8 +29,8 @@ export function buildTransactionPayload(
         debt,
         save,
 
-        shareBps: share && values.sharePercent
-            ? Math.round(Number(values.sharePercent) * 100)
+        ownerShareBps: share && values.ownerSharePercent
+            ? Math.round(Number(values.ownerSharePercent) * 100)
             : null
     }
 }

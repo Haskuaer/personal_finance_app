@@ -12,7 +12,7 @@ describe('buildTransactionPayload', () => {
         subcategoryId: "155",
         paidById: "13",
         paidForId: "15",
-        sharePercent: "50"
+        ownerSharePercent: "50"
     }
 
     const validFlags = {
@@ -47,7 +47,7 @@ describe('buildTransactionPayload', () => {
             subcategoryId: 155,
             paidById: 13,
             paidForId: 15,
-            shareBps: 5000,
+            ownerShareBps: 5000,
             share: true,
             debt: true,
             save: false
@@ -145,7 +145,7 @@ describe('buildTransactionPayload', () => {
         // Arrange
         const values = {
             ...validValues,
-            sharePercent: input
+            ownerSharePercent: input
         }
         const flags = {
             ...validFlags
@@ -155,13 +155,13 @@ describe('buildTransactionPayload', () => {
         const result = buildTransactionPayload(values, flags)
 
         // Assert
-        expect(result.shareBps).toBe(expected)
+        expect(result.ownerShareBps).toBe(expected)
     })
 
     // Prevent previously entered share percentages
     // from being included when sharing is disabled.
 
-    it('returns null shareBps when sharing is disabled', () => {
+    it('returns null ownerShareBps when sharing is disabled', () => {
 
         // Arrange
         const values = {
@@ -176,18 +176,18 @@ describe('buildTransactionPayload', () => {
         const result = buildTransactionPayload(values, flags)
 
         // Assert
-        expect(result.shareBps).toBe(null)
+        expect(result.ownerShareBps).toBe(null)
     })
 
     // Verify how an empty share percentage is represented
     // in the transaction payload.
 
-    it('returns null shareBps when share percentage is empty', () => {
+    it('returns null ownerShareBps when share percentage is empty', () => {
 
         // Arrange
         const values = {
             ...validValues,
-            sharePercent: ""
+            ownerSharePercent: ""
         }
         const flags = {
             ...validFlags
@@ -197,6 +197,6 @@ describe('buildTransactionPayload', () => {
         const result = buildTransactionPayload(values, flags)
 
         // Assert
-        expect(result.shareBps).toBeNull()
+        expect(result.ownerShareBps).toBeNull()
     })
 })

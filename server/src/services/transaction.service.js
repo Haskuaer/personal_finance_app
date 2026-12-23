@@ -1,6 +1,6 @@
 import prisma from '#config/prisma.js'
 import { getOwner } from './owner.service.js'
-import { calculateShareBps } from '#utils/calculateShareBps.js'
+import { calculateOwnerShareBps } from '#utils/calculateOwnerShareBps.js'
 
 export async function createTransaction(data) {
 
@@ -12,7 +12,7 @@ const {
         subcategoryId,
         description,
         share,
-        shareBps,
+        ownerShareBps,
         paidById,
         paidForId,
         debt,
@@ -25,10 +25,10 @@ const {
         ? null
         : paidById === owner.id
 
-    const calculatedShareBps = calculateShareBps({
+    const calculatedShareBps = calculateOwnerShareBps({
         debt,
         share,
-        shareBps,
+        ownerShareBps,
         isPaidByOwner
     })
 
@@ -41,7 +41,7 @@ const {
             subcategoryId,
             description,
             share,
-            shareBps: calculatedShareBps,
+            ownerShareBps: calculatedShareBps,
             paidById,
             paidForId,
             debt,

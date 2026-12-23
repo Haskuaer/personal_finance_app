@@ -19,8 +19,9 @@ model Transaction {
   date DateTime
   description String?
   share Boolean
-  shareBps Int?
+  ownerShareBps Int @default(10000)
   debt Boolean
+  settled Boolean?
   save Boolean
 
   subjectId Int

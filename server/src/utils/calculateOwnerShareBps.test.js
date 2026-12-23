@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { calculateShareBps } from './calculateShareBps.js'
+import { calculateOwnerShareBps } from './calculateOwnerShareBps.js'
 
-describe('calculateShareBps', () => {
+describe('calculateOwnerShareBps', () => {
 
     const validData = [
         {
@@ -9,7 +9,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: false,
                 debt: false,
-                shareBps: null,
+                ownerShareBps: null,
                 isPaidByOwner: null
             },
             expected: 10000
@@ -19,7 +19,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: true,
-                shareBps: 5000,
+                ownerShareBps: 5000,
                 isPaidByOwner: true
             },
             expected: 5000
@@ -29,7 +29,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: true,
-                shareBps: 3000,
+                ownerShareBps: 3000,
                 isPaidByOwner: false
             },
             expected: 3000
@@ -39,7 +39,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: true,
-                shareBps: 0,
+                ownerShareBps: 0,
                 isPaidByOwner: true
             },
             expected: 0
@@ -49,7 +49,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: true,
-                shareBps: 10000,
+                ownerShareBps: 10000,
                 isPaidByOwner: false
             },
             expected: 10000
@@ -59,7 +59,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: false,
                 debt: true,
-                shareBps: null,
+                ownerShareBps: null,
                 isPaidByOwner: true
             },
             expected: 0
@@ -69,7 +69,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: false,
                 debt: true,
-                shareBps: null,
+                ownerShareBps: null,
                 isPaidByOwner: false
             },
             expected: 10000
@@ -82,7 +82,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: false,
-                shareBps: 5000,
+                ownerShareBps: 5000,
                 isPaidByOwner: true
             },
             expected: Error
@@ -92,7 +92,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: true,
-                shareBps: null,
+                ownerShareBps: null,
                 isPaidByOwner: true
             },
             expected: Error
@@ -102,7 +102,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: true,
-                shareBps: -100,
+                ownerShareBps: -100,
                 isPaidByOwner: true
             },
             expected: Error
@@ -112,7 +112,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: true,
-                shareBps: 10100,
+                ownerShareBps: 10100,
                 isPaidByOwner: true
             },
             expected: Error
@@ -122,7 +122,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: true,
                 debt: true,
-                shareBps: 2500.5,
+                ownerShareBps: 2500.5,
                 isPaidByOwner: true
             },
             expected: Error
@@ -132,7 +132,7 @@ describe('calculateShareBps', () => {
             input: {
                 share: false,
                 debt: true,
-                shareBps: null,
+                ownerShareBps: null,
                 isPaidByOwner: null
             },
             expected: Error
@@ -141,13 +141,13 @@ describe('calculateShareBps', () => {
 
     it.each(validData)('$name', ({ input, expected }) => {
 
-        const result = calculateShareBps(input)
+        const result = calculateOwnerShareBps(input)
 
         expect(result).toBe(expected)
     })
 
     it.each(invalidData)('$name', ({ input, expected }) => {
 
-        expect(() => calculateShareBps(input)).toThrow(expected)
+        expect(() => calculateOwnerShareBps(input)).toThrow(expected)
     })
 })

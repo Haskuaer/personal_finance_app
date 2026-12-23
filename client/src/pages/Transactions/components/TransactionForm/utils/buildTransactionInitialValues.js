@@ -3,7 +3,7 @@ export default function buildTransactionInitialValues(values) {
     return {
         date: values.date.split('T')[0],
         amount: values.amountCents / 100,
-        sharePercent: values.shareBps != null ? values.shareBps / 100 : null, 
+        ownerSharePercent: values.ownerShareBps != null ? values.ownerShareBps / 100 : null, 
 
         description: values.description,
         subjectId: values.subjectId,

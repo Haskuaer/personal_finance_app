@@ -28,7 +28,7 @@ const validTransaction = {
     date: '2026-12-22',
     description: null,
     share: false,
-    shareBps: 10000,
+    ownerShareBps: 10000,
     debt: false,
     save: false,
     subjectId: 46,
@@ -71,7 +71,7 @@ describe('createTransaction', () => {
 
         // Arrange
         const owner = {...validOwner}
-        const data = {...validTransaction, shareBps: 5000}
+        const data = {...validTransaction, ownerShareBps: 5000}
 
         getOwner.mockResolvedValue(owner)
         prisma.transaction.create.mockResolvedValue(createdTransaction)
@@ -84,7 +84,7 @@ describe('createTransaction', () => {
             data: {
                 ...data,
                 date: new Date(data.date),
-                shareBps: 10000
+                ownerShareBps: 10000
             }
         })
     })

@@ -60,7 +60,7 @@ export default function TransactionForm({ onSuccess, action, initialValues, purp
                     isDebt={form.debt}
                     initialPaidById={initialValues?.paidById}
                     initialPaidForId={initialValues?.paidForId}
-                    initialSharePercent={initialValues?.sharePercent}
+                    initialSharePercent={initialValues?.ownerSharePercent}
                 />
 
                 <fieldset 

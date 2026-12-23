@@ -67,8 +67,8 @@ export default function SettlementsFields({
 
                 <label>Share %</label>
                 <input
-                    id="sharePercent"
-                    name="sharePercent"
+                    id="ownerSharePercent"
+                    name="ownerSharePercent"
                     type="number"
                     defaultValue={
                         initialSharePercent

@@ -21,7 +21,7 @@ export default function TableRow({ transaction, onAction }) {
         paidFor,
         description,
         share,
-        shareBps,
+        ownerShareBps,
         debt,
         save
     } = transaction
@@ -36,7 +36,7 @@ export default function TableRow({ transaction, onAction }) {
     )
 
     const effective = share
-        ? effectiveAmount(amount, shareBps)
+        ? effectiveAmount(amount, ownerShareBps)
         : amount
 
     return(
@@ -69,7 +69,7 @@ export default function TableRow({ transaction, onAction }) {
                     share || debt
                         ? <DoubleCell 
                             topIndex={`${paidBy?.name} - ${paidFor?.name}`} 
-                            bottomIndex={formatPercent(shareBps)} 
+                            bottomIndex={formatPercent(ownerShareBps)} 
                         />
                         : '—'
                 }

@@ -1,7 +1,7 @@
-export function calculateShareBps({
+export function calculateOwnerShareBps({
     debt,
     share,
-    shareBps,
+    ownerShareBps,
     isPaidByOwner
 }) {
     
@@ -13,13 +13,13 @@ export function calculateShareBps({
 
     // Shared transaction
     if (share) {
-        if (!Number.isInteger(shareBps)) 
+        if (!Number.isInteger(ownerShareBps)) 
             throw new Error('Share bps must be an integer')
 
-        if (shareBps < 0 || shareBps > 10000) 
+        if (ownerShareBps < 0 || ownerShareBps > 10000) 
             throw new Error('Share bps must be in range from 0 to 10000')
         
-        return shareBps
+        return ownerShareBps
     }
 
     // Debt transaction

@@ -78,22 +78,26 @@ const seedTransactions = async () => {
             })
             : null
 
+        if (!subcategory) throw new Error("Subcategory doesn't exist")
+        if (transaction.debt && (!paidBy || !paidFor)) throw new Error("There should be two debt subjects")
+
         await prisma.transaction.create({
             data: {
-                date: new Date(),
+                date: new Date(transaction.date),
                 amountCents: transaction.amountCents,
                 description: transaction.description ?? null,
 
                 subjectId: subject.id,
                 categoryId: category.id,
-                subcategoryId: subcategory?.id ?? null,
+                subcategoryId: subcategory.id,
 
                 paidById: paidBy?.id ?? null,
                 paidForId: paidFor?.id ?? null,
 
                 share: transaction.share,
-                shareBps: transaction.shareBps,
+                ownerShareBps: transaction.ownerShareBps,
                 debt: transaction.debt,
+                settled: transaction.settled,
                 save: transaction.save
             }
         })
