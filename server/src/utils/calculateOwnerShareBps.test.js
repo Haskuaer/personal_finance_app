@@ -35,24 +35,24 @@ describe('calculateOwnerShareBps', () => {
             expected: 3000
         },
         {
-            name: 'Shared cost 0%',
+            name: 'Shared cost 0.01%',
             input: {
                 share: true,
                 debt: true,
-                ownerShareBps: 0,
+                ownerShareBps: 1,
                 isPaidByOwner: true
             },
-            expected: 0
+            expected: 1
         },
         {
-            name: 'Shared cost 100%',
+            name: 'Shared cost 99.99%',
             input: {
                 share: true,
                 debt: true,
-                ownerShareBps: 10000,
+                ownerShareBps: 9999,
                 isPaidByOwner: false
             },
-            expected: 10000
+            expected: 9999
         },
         {
             name: 'I paid for someone',
@@ -78,6 +78,26 @@ describe('calculateOwnerShareBps', () => {
 
     const invalidData = [
         {
+            name: 'Shared cost 0%',
+            input: {
+                share: true,
+                debt: true,
+                ownerShareBps: 0,
+                isPaidByOwner: true
+            },
+            expected: 'Share bps must be in range from 1 to 9999'
+        },
+        {
+            name: 'Shared cost 100%',
+            input: {
+                share: true,
+                debt: true,
+                ownerShareBps: 10000,
+                isPaidByOwner: false
+            },
+            expected: 'Share bps must be in range from 1 to 9999'
+        },
+        {
             name: 'Share without debt',
             input: {
                 share: true,
@@ -85,7 +105,7 @@ describe('calculateOwnerShareBps', () => {
                 ownerShareBps: 5000,
                 isPaidByOwner: true
             },
-            expected: Error
+            expected: 'Shared transaction must be a debt'
         },
         {
             name: 'Missing share value',
@@ -95,7 +115,7 @@ describe('calculateOwnerShareBps', () => {
                 ownerShareBps: null,
                 isPaidByOwner: true
             },
-            expected: Error
+            expected: 'Share bps must be an integer'
         },
         {
             name: 'Negative share',
@@ -105,7 +125,7 @@ describe('calculateOwnerShareBps', () => {
                 ownerShareBps: -100,
                 isPaidByOwner: true
             },
-            expected: Error
+            expected: 'Share bps must be in range from 1 to 9999'
         },
         {
             name: 'Share above 100%',
@@ -115,7 +135,7 @@ describe('calculateOwnerShareBps', () => {
                 ownerShareBps: 10100,
                 isPaidByOwner: true
             },
-            expected: Error
+            expected: 'Share bps must be in range from 1 to 9999'
         },
         {
             name: 'Non-integer share',
@@ -125,7 +145,7 @@ describe('calculateOwnerShareBps', () => {
                 ownerShareBps: 2500.5,
                 isPaidByOwner: true
             },
-            expected: Error
+            expected: 'Share bps must be an integer'
         },
         {
             name: 'Unknown payer',
@@ -135,7 +155,7 @@ describe('calculateOwnerShareBps', () => {
                 ownerShareBps: null,
                 isPaidByOwner: null
             },
-            expected: Error
+            expected: 'Debt-only transaction requires a boolean isPaidByOwner value'
         },
     ]
 
