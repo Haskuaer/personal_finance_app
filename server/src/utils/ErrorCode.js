@@ -1,10 +1,12 @@
 const ErrorCode = Object.freeze({
 
     // General errors
+    BAD_REQUEST: 'BAD_REQUEST',
     INTERNAL_ERROR: 'INTERNAL_ERROR',
     VALIDATION_ERROR: 'VALIDATION_ERROR',
     INVALID_ID: 'INVALID_ID',
     INVALID_JSON: 'INVALID_JSON',
+    INVALID_DATA: 'INVALID_DATA',
     ENDPOINT_NOT_FOUND: 'ENDPOINT_NOT_FOUNT',
 
     // Resource errors

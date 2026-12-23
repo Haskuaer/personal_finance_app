@@ -66,45 +66,18 @@ const createTransaction = async (req, res, next) => {
 
 export const updateTransaction = async (req, res, next) => {
 
-    console.log('Request body: ', req.body)
+    const id = Number(req.params.id)
+    const data = req.body
 
-    const { id } = req.params
-    const {
-        amountCents,
-        date,
-        description,
-        share,
-        ownerShareBps,
-        debt,
-        save,
-        subjectId,
-        categoryId,
-        subcategoryId,
-        paidById,
-        paidForId
-    } = req.body
+    if (!Number.isSafeInteger(id) || id < 1)
+        throw new HttpError(HttpStatus.BAD_REQUEST, ErrorCode.INVALID_ID, 'Invalid id')
 
-    const transaction = await prisma.transaction.update({
-        where: {
-            id: Number(id)
-        },
-        data: {
-            date: date !== undefined ? new Date(date) : undefined,
-            amountCents,
-            description,
-            share,
-            ownerShareBps,
-            debt,
-            save,
-            subjectId,
-            categoryId,
-            subcategoryId,
-            paidById,
-            paidForId
-        }
-    })
-        
-    return res.status(HttpStatus.OK).json(transaction)
+    if (typeof data !== 'object' || data == null || Array.isArray(data))
+        throw new HttpError(HttpStatus.BAD_REQUEST, ErrorCode.VALIDATION_ERROR, 'Invalid data')
+
+    const updatedTransaction = await transactionService.updateTransaction(id, data)
+
+    return res.status(HttpStatus.OK).json(updatedTransaction)
 }
 
 export const deleteTransaction = async (req, res, next) => {
